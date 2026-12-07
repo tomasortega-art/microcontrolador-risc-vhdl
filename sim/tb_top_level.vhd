@@ -174,3 +174,12 @@ begin
             salida_ventilacion => salida_ventilacion
         );
 
+    -- 13. MUX de escritura del banco.
+    -- La selección coincide con la que definimos en unidad_control.vhd:
+    -- 00 para LDI, 01 para la ALU y 10 para LOAD.
+    with sel_dato_banco select
+        dato_para_banco <= k             when "00",
+                           resultado_alu when "01",
+                           dato_interfaz when "10",
+                           x"00"         when others;
+
