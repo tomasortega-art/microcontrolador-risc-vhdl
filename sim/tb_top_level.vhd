@@ -113,3 +113,14 @@ begin
             dato_b         => dato_b
         );
 
+    -- 9. ALU.
+    -- Recibe los dos operandos del banco. El opcode selecciona
+    -- directamente la operación con la codificación de nuestra ISA.
+    u_alu : entity work.alu
+        port map (
+            dato_a    => dato_a,
+            dato_b    => dato_b,
+            operacion => opcode,
+            resultado => resultado_alu,
+            cero      => cero_alu
+        );
