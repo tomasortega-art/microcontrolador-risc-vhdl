@@ -79,3 +79,24 @@ begin
             jump_addr => k,
             pc_out    => direccion_programa
         );
+
+    -- 7. ROM de programa y registro de instrucción.
+    -- FETCH_DIR permite que la ROM lea la fila indicada por el PC.
+    -- En FETCH_IR, el IR captura la palabra que ya entregó la ROM.
+    u_rom : entity work.rom_programa
+        port map (
+            clk         => clk,
+            direccion   => direccion_programa,
+            instruccion => instruccion_rom
+        );
+
+    u_ir : entity work.ir
+        port map (
+            clk             => clk,
+            reset           => reset,
+            ir_load         => ir_load,
+            instruccion_in  => instruccion_rom,
+            instruccion_out => instruccion_ir
+        );
+
+  
