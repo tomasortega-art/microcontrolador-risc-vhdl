@@ -61,3 +61,10 @@ begin
         end case;
     end process;
 
+    -- 2. Entregamos los ocho bits calculados al resto del circuito.
+    resultado <= resultado_alu;
+
+    -- 3. Comparamos el resultado completo con 00000000.
+    cero <= '1' when resultado_alu = x"00" else '0';
+
+end architecture rtl;
