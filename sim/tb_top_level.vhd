@@ -139,3 +139,38 @@ begin
         end if;
     end process;
 
+    -- 11. RAM de datos.
+    -- K indica la celda y dato_a contiene el byte que escribe STORE.
+    -- La interfaz habilita esta memoria solo para direcciones 0x00 a 0xEF.
+    u_ram : entity work.ram_datos
+        port map (
+            clk          => clk,
+            habilitar    => ram_habilitar,
+            escribir     => ram_escribir,
+            direccion    => k,
+            dato_entrada => dato_a,
+            dato_salida  => dato_ram
+        );
+
+    -- 12. Interfaz entre la CPU, la RAM y los pines físicos.
+    -- En una lectura, dato_interfaz devuelve el byte de RAM o del switch.
+    -- En una escritura, la dirección decide qué dispositivo recibe dato_a.
+    u_interfaz : entity work.interfaz_io
+        port map (
+            clk                => clk,
+            reset              => reset,
+            leer               => leer,
+            escribir           => escribir,
+            direccion          => k,
+            dato_escritura     => dato_a,
+            dato_lectura       => dato_interfaz,
+            ram_habilitar      => ram_habilitar,
+            ram_escribir       => ram_escribir,
+            ram_dato_salida    => dato_ram,
+            sw_luz             => sw_luz,
+            sw_ventilacion     => sw_ventilacion,
+            sw_modo            => sw_modo,
+            salida_luz         => salida_luz,
+            salida_ventilacion => salida_ventilacion
+        );
+
