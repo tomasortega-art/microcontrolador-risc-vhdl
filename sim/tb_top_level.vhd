@@ -14,3 +14,13 @@ entity top_level is
         salida_ventilacion : out std_logic
     );
 end entity top_level;
+
+architecture estructural of top_level is
+
+    -- 1. Camino de búsqueda: PC -> ROM -> IR.
+    -- Separamos la instrucción que entrega la ROM de la que guarda el IR.
+    signal direccion_programa : std_logic_vector(7 downto 0);
+    signal instruccion_rom    : std_logic_vector(15 downto 0);
+    signal instruccion_ir     : std_logic_vector(15 downto 0);
+
+   
