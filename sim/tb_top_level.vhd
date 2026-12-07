@@ -23,4 +23,8 @@ architecture estructural of top_level is
     signal instruccion_rom    : std_logic_vector(15 downto 0);
     signal instruccion_ir     : std_logic_vector(15 downto 0);
 
-   
+    -- 2. Campos de la instrucción guardada en el IR.
+    signal opcode : std_logic_vector(3 downto 0);
+    signal rd     : std_logic_vector(1 downto 0);
+    signal rs     : std_logic_vector(1 downto 0);
+    signal k      : std_logic_vector(7 downto 0);
