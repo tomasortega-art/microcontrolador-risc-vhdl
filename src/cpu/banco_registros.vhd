@@ -36,3 +36,20 @@ begin
     -- dato_a muestra el contenido de R0 y dato_b el contenido de R1.
     dato_a <= registros(to_integer(unsigned(sel_rd)));
     dato_b <= registros(to_integer(unsigned(sel_rs)));
+
+    -- 3. Escritura síncrona: solo se modifica un registro por flanco.
+    process (clk)
+    begin
+        if rising_edge(clk) then
+            if escribir = '1' then
+
+                -- sel_rd indica DÓNDE guardar.
+                -- dato_escritura contiene QUÉ guardar.
+                registros(to_integer(unsigned(sel_rd))) <= dato_escritura;
+
+            end if;
+            -- Si escribir = '0', los cuatro registros conservan su valor.
+        end if;
+    end process;
+
+end architecture rtl;
