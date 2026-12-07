@@ -19,3 +19,13 @@ entity ram_datos is
         dato_entrada   : in  std_logic_vector(7 downto 0);
         dato_salida    : out std_logic_vector(7 downto 0)
     );
+end entity ram_datos;
+
+architecture rtl of ram_datos is
+
+    -- 1. Creamos 240 celdas, numeradas de 0 a 239.
+    -- Cada celda contiene ocho bits. La última dirección es 239 = 0xEF.
+    type tipo_ram is array (0 to 239) of std_logic_vector(7 downto 0);
+    signal memoria : tipo_ram;
+
+begin
