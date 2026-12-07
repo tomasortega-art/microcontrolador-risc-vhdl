@@ -21,3 +21,14 @@ entity banco_registros is
         dato_b           : out std_logic_vector(7 downto 0)
     );
 end entity banco_registros;
+
+architecture rtl of banco_registros is
+
+    -- 1. Definimos cuatro posiciones, cada una con espacio para 8 bits.
+    -- registros(0) representa R0; registros(3) representa R3.
+    type tipo_banco is array (0 to 3) of std_logic_vector(7 downto 0);
+    signal registros : tipo_banco;
+
+begin
+
+  
