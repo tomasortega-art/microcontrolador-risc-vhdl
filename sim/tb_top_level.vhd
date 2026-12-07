@@ -36,3 +36,24 @@ architecture estructural of top_level is
     signal dato_ram        : std_logic_vector(7 downto 0);
     signal dato_interfaz   : std_logic_vector(7 downto 0);
     signal dato_para_banco : std_logic_vector(7 downto 0);
+
+    -- 4. Señales que genera la unidad de control.
+    signal pc_inc         : std_logic;
+    signal pc_load        : std_logic;
+    signal ir_load        : std_logic;
+    signal banco_escribir : std_logic;
+    signal sel_dato_banco : std_logic_vector(1 downto 0);
+    signal z_escribir     : std_logic;
+    signal leer           : std_logic;
+    signal escribir       : std_logic;
+
+    -- La interfaz genera estas dos señales después de revisar la dirección.
+    signal ram_habilitar : std_logic;
+    signal ram_escribir  : std_logic;
+
+    -- cero_alu refleja el resultado actual. bandera_z conserva el último
+    -- valor que la FSM autorizó guardar al ejecutar una operación de ALU.
+    signal cero_alu : std_logic;
+    signal bandera_z : std_logic;
+
+begin
