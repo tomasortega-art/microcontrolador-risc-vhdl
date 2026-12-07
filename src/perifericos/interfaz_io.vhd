@@ -81,3 +81,54 @@ begin
             end if;
         end if;
     end process;
+
+    -- 3. Acceso a los puertos.
+    process (clk)
+    begin
+        if rising_edge(clk) then
+            if reset = '1' then
+                lectura_puerto     <= (others => '0');
+                salida_luz         <= '0';
+                salida_ventilacion <= '0';
+
+            elsif escribir = '1' then
+                -- STORE: solo se actualiza la salida seleccionada.
+                -- Cada actuador necesita un bit y conserva su valor
+                -- hasta que llegue otra escritura o un reinicio.
+                case direccion is
+                    when DIR_SAL_LUZ =>
+                        salida_luz <= dato_escritura(0);
+
+                    when DIR_SAL_VENT =>
+                        salida_ventilacion <= dato_escritura(0);
+
+                    when others =>
+                        null;
+                end case;
+
+            elsif leer = '1' then
+                -- LOAD_DIR: capturamos una muestra del switch.
+                -- Siete ceros y el bit leído forman un byte de valor 0 o 1.
+                case direccion is
+                    when DIR_SW_LUZ =>
+                        lectura_puerto <= "0000000" & sw_etapa_2(0);
+
+                    when DIR_SW_VENT =>
+                        lectura_puerto <= "0000000" & sw_etapa_2(1);
+
+                    when DIR_SW_MODO =>
+                        lectura_puerto <= "0000000" & sw_etapa_2(2);
+
+                    when others =>
+                        lectura_puerto <= (others => '0');
+                end case;
+            end if;
+        end if;
+    end process;
+
+    -- 4. Camino de regreso hacia la CPU.
+    -- El IR mantiene la dirección estable durante LOAD_DIR y LOAD_REG.
+    -- Por eso podemos usar es_ram para elegir qué byte recibe el banco.
+    dato_lectura <= ram_dato_salida when es_ram = '1' else lectura_puerto;
+
+end architecture rtl;
