@@ -124,3 +124,17 @@ begin
             resultado => resultado_alu,
             cero      => cero_alu
         );
+
+    -- 10. Registro de la bandera Z.
+    -- Solo cambia durante reset o cuando la FSM activa z_escribir.
+    -- Así, JZ puede consultar el resultado de una instrucción anterior.
+    process (clk)
+    begin
+        if rising_edge(clk) then
+            if reset = '1' then
+                bandera_z <= '0';
+            elsif z_escribir = '1' then
+                bandera_z <= cero_alu;
+            end if;
+        end if;
+    end process;
