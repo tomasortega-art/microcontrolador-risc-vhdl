@@ -29,3 +29,28 @@ architecture rtl of ram_datos is
     signal memoria : tipo_ram;
 
 begin
+
+    -- 2. Tanto la lectura como la escritura son síncronas.
+    -- La RAM atiende una operación en el flanco de subida del reloj.
+    process (clk)
+    begin
+        if rising_edge(clk) then
+            if habilitar = '1' then
+
+                if escribir = '1' then
+                    -- STORE: copiamos el dato de entrada en la celda elegida.
+                    -- Solo cambia esa celda. La salida conserva su valor.
+                    memoria(to_integer(unsigned(direccion))) <= dato_entrada;
+
+                else
+                    -- LOAD: el contenido de la celda pasa a la salida
+                    -- justo después de este flanco. La celda conserva el dato.
+                    dato_salida <= memoria(to_integer(unsigned(direccion)));
+                end if;
+
+            end if;
+            -- Con habilitar = '0', la RAM conserva sus celdas y su salida.
+        end if;
+    end process;
+
+end architecture rtl;
