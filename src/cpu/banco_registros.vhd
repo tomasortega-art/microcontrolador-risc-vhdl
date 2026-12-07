@@ -1,0 +1,23 @@
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;  -- Permite convertir un selector en un índice.
+
+entity banco_registros is
+    port (
+        clk              : in  std_logic;
+        escribir         : in  std_logic;  -- Permiso de la unidad de control.
+
+        -- Cada selector tiene 2 bits para elegir entre cuatro registros:
+        -- "00" = R0, "01" = R1, "10" = R2 y "11" = R3.
+        sel_rd           : in  std_logic_vector(1 downto 0);
+        sel_rs           : in  std_logic_vector(1 downto 0);
+
+        -- Aquí llegará el dato elegido por el MUX de escritura.
+        -- Puede venir del IR (LDI), de la interfaz (LOAD) o de la ALU.
+        dato_escritura   : in  std_logic_vector(7 downto 0);
+
+        -- Estas son las dos flechas que dibujamos del banco a la ALU.
+        dato_a           : out std_logic_vector(7 downto 0);
+        dato_b           : out std_logic_vector(7 downto 0)
+    );
+end entity banco_registros;
