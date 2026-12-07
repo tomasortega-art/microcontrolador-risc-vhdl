@@ -57,3 +57,12 @@ architecture estructural of top_level is
     signal bandera_z : std_logic;
 
 begin
+
+    -- 5. Extraemos los campos de la instrucción.
+    -- Son conexiones directas a grupos de bits del IR.
+    -- Ejemplo: x"4100" se divide en opcode=4, Rd=00, Rs=01, K=00.
+    -- Esa instrucción representa ADD R0, R1.
+    opcode <= instruccion_ir(15 downto 12);
+    rd     <= instruccion_ir(11 downto 10);
+    rs     <= instruccion_ir(9 downto 8);
+    k      <= instruccion_ir(7 downto 0);
