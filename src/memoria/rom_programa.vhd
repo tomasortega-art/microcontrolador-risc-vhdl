@@ -1,50 +1,56 @@
 library ieee;
-use ieee.std_logic_1164.all;  -- Define los tipos para las señales digitales.
-use ieee.numeric_std.all;     -- Permite convertir la dirección en un índice.
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
 
 entity rom_programa is
     port (
         clk         : in  std_logic;
-        direccion   : in  std_logic_vector(7 downto 0);   -- Viene del PC.
-        instruccion : out std_logic_vector(15 downto 0)   -- Va hacia el IR.
+        direccion   : in  std_logic_vector(7 downto 0);  -- Dirección del PC.
+        instruccion : out std_logic_vector(15 downto 0)  -- Instrucción hacia el IR.
     );
 end entity rom_programa;
 
 architecture rtl of rom_programa is
 
-    -- 1. Definimos la forma de la memoria.
-    -- "0 to 255" enumera las 256 filas.
-    -- "15 downto 0" indica que cada fila contiene 16 bits.
+    -- La ROM tiene 256 filas. Cada fila guarda una instrucción de 16 bits.
     type memoria_t is array (0 to 255) of std_logic_vector(15 downto 0);
 
-    -- 2. Escribimos el programa de prueba.
-    -- A la izquierda de => está el número de fila.
-    -- A la derecha está la instrucción almacenada en esa fila.
+    -- A la izquierda de => está la dirección de la fila en decimal.
+    -- A la derecha está la instrucción codificada en hexadecimal.
     constant programa : memoria_t := (
-        0 => x"1005",  -- LDI   R0, 5     | R0 recibe 5.
-        1 => x"1403",  -- LDI   R1, 3     | R1 recibe 3.
-        2 => x"4100",  -- ADD   R0, R1    | R0 recibe 5 + 3.
-        3 => x"3010",  -- STORE R0, 0x10  | RAM[0x10] recibe 8.
-        4 => x"A004",  -- JMP   0x04      | Vuelve a esta misma fila.
 
-        -- Completamos las filas 5 a 255 con el mismo salto.
-        -- Así todas las posiciones contienen una instrucción definida.
-        others => x"A004"
+        -- 1. Calcular 5 + 3 y guardar el resultado en la RAM.
+         0 => x"1005",  -- LDI   R0, 5       R0 recibe 5.
+         1 => x"1403",  -- LDI   R1, 3       R1 recibe 3.
+         2 => x"4100",  -- ADD   R0, R1      R0 recibe 8.
+         3 => x"3010",  -- STORE R0, 0x10    RAM[0x10] recibe 8.
+
+        -- 2. Recuperar el dato de la RAM y comprobar su valor.
+         4 => x"2810",  -- LOAD  R2, 0x10    R2 recibe el byte de RAM[0x10].
+         5 => x"1C08",  -- LDI   R3, 8       R3 contiene el valor esperado.
+         6 => x"5B00",  -- SUB   R2, R3      Si son iguales, el resultado es 0 y Z = 1.
+         7 => x"B009",  -- JZ    0x09        Si Z = 1, saltar a la fila 9.
+
+        -- 3. Si la comparación falla, la CPU llega aquí.
+         8 => x"A008",  -- JMP   0x08        Repite la fila 8. La luz sigue apagada.
+
+        -- 4. Si la comparación acierta, la CPU enciende la luz.
+         9 => x"1001",  -- LDI   R0, 1       R0 recibe el valor de encendido.
+        10 => x"30F3",  -- STORE R0, 0xF3    Escribe 1 en la salida de iluminación.
+        11 => x"A00B",  -- JMP   0x0B        Repite la fila 11. La luz queda encendida.
+
+        -- Las filas restantes también contienen una instrucción definida.
+        others => x"A00B"
     );
 
 begin
 
-    -- 3. Lectura síncrona: la ROM toma la dirección en el flanco de subida.
+    -- Lectura síncrona: en cada flanco de subida, la ROM toma la dirección
+    -- del PC. Después del flanco aparece la instrucción de esa fila.
     process (clk)
     begin
         if rising_edge(clk) then
-
-            -- Ejemplo: si direccion = "00000010",
-            -- unsigned la interpreta como un número sin signo,
-            -- to_integer obtiene el índice 2,
-            -- y programa(2) entrega x"4100".
             instruccion <= programa(to_integer(unsigned(direccion)));
-
         end if;
     end process;
 
