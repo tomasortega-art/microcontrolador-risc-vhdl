@@ -50,3 +50,18 @@ architecture rtl of unidad_control is
     constant DATO_INTERFAZ  : std_logic_vector(1 downto 0) := "10";
 
 begin
+
+    -- 2. Memoria de la FSM: conserva el estado entre flancos.
+    -- El reinicio es síncrono, igual que en el PC y en el IR.
+    process (clk)
+    begin
+        if rising_edge(clk) then
+            if reset = '1' then
+                estado_actual <= FETCH_DIR;
+            else
+                estado_actual <= estado_siguiente;
+            end if;
+        end if;
+    end process;
+
+ 
