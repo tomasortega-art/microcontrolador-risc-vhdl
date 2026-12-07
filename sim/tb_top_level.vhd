@@ -28,3 +28,11 @@ architecture estructural of top_level is
     signal rd     : std_logic_vector(1 downto 0);
     signal rs     : std_logic_vector(1 downto 0);
     signal k      : std_logic_vector(7 downto 0);
+
+    -- 3. Buses de datos: todos transportan ocho bits.
+    signal dato_a          : std_logic_vector(7 downto 0);
+    signal dato_b          : std_logic_vector(7 downto 0);
+    signal resultado_alu   : std_logic_vector(7 downto 0);
+    signal dato_ram        : std_logic_vector(7 downto 0);
+    signal dato_interfaz   : std_logic_vector(7 downto 0);
+    signal dato_para_banco : std_logic_vector(7 downto 0);
