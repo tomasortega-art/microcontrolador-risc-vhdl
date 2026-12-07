@@ -99,4 +99,17 @@ begin
             instruccion_out => instruccion_ir
         );
 
-  
+    -- 8. Banco de registros.
+    -- Rd selecciona el registro que aparece en dato_a y también
+    -- el registro de destino cuando banco_escribir está activo.
+    u_banco : entity work.banco_registros
+        port map (
+            clk            => clk,
+            escribir       => banco_escribir,
+            sel_rd         => rd,
+            sel_rs         => rs,
+            dato_escritura => dato_para_banco,
+            dato_a         => dato_a,
+            dato_b         => dato_b
+        );
+
