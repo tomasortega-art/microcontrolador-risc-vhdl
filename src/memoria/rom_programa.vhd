@@ -34,3 +34,18 @@ architecture rtl of rom_programa is
 
 begin
 
+    -- 3. Lectura síncrona: la ROM toma la dirección en el flanco de subida.
+    process (clk)
+    begin
+        if rising_edge(clk) then
+
+            -- Ejemplo: si direccion = "00000010",
+            -- unsigned la interpreta como un número sin signo,
+            -- to_integer obtiene el índice 2,
+            -- y programa(2) entrega x"4100".
+            instruccion <= programa(to_integer(unsigned(direccion)));
+
+        end if;
+    end process;
+
+end architecture rtl;
