@@ -66,4 +66,18 @@ begin
     ram_habilitar <= es_ram and (leer or escribir) and (not reset);
     ram_escribir  <= es_ram and escribir and (not reset);
 
-  
+    -- 2. Sincronización de los switches.
+    -- El operador & reúne los tres bits en un vector:
+    -- bit 2 = modo, bit 1 = ventilación, bit 0 = iluminación.
+    process (clk)
+    begin
+        if rising_edge(clk) then
+            if reset = '1' then
+                sw_etapa_1 <= (others => '0');
+                sw_etapa_2 <= (others => '0');
+            else
+                sw_etapa_1 <= sw_modo & sw_ventilacion & sw_luz;
+                sw_etapa_2 <= sw_etapa_1;
+            end if;
+        end if;
+    end process;
