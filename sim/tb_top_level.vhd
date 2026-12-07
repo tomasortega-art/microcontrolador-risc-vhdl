@@ -183,3 +183,23 @@ begin
                            dato_interfaz when "10",
                            x"00"         when others;
 
+    -- 14. Unidad de control.
+    -- Recibe el opcode y la bandera guardada. Sus salidas gobiernan
+    -- los bloques anteriores durante los diez estados de la FSM.
+    u_control : entity work.unidad_control
+        port map (
+            clk            => clk,
+            reset          => reset,
+            opcode         => opcode,
+            bandera_z      => bandera_z,
+            pc_inc         => pc_inc,
+            pc_load        => pc_load,
+            ir_load        => ir_load,
+            banco_escribir => banco_escribir,
+            sel_dato_banco => sel_dato_banco,
+            z_escribir     => z_escribir,
+            leer           => leer,
+            escribir       => escribir
+        );
+
+end architecture estructural;
