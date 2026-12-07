@@ -32,3 +32,21 @@ entity unidad_control is
     );
 end entity unidad_control;
 
+architecture rtl of unidad_control is
+
+    -- 1. Estos son los diez estados de nuestro diseño en papel.
+    type tipo_estado is (
+        FETCH_DIR, FETCH_IR, DECODE,
+        EXEC_LDI, EXEC_ALU, LOAD_DIR, LOAD_REG,
+        EXEC_STORE, EXEC_JMP, EXEC_JZ
+    );
+
+    signal estado_actual    : tipo_estado;
+    signal estado_siguiente : tipo_estado;
+
+    -- Los nombres hacen legible la selección del MUX en cada estado.
+    constant DATO_INMEDIATO : std_logic_vector(1 downto 0) := "00";
+    constant DATO_ALU       : std_logic_vector(1 downto 0) := "01";
+    constant DATO_INTERFAZ  : std_logic_vector(1 downto 0) := "10";
+
+begin
