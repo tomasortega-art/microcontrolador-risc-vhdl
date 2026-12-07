@@ -1,0 +1,34 @@
+
+library ieee;
+use ieee.std_logic_1164.all;
+
+entity unidad_control is
+    port (
+        clk              : in  std_logic;
+        reset            : in  std_logic;
+
+        -- Los cuatro bits superiores del IR identifican la instrucción.
+        opcode           : in  std_logic_vector(3 downto 0);
+
+        -- Valor guardado al finalizar la última operación de la ALU.
+        -- JZ consulta esta bandera para decidir si carga el PC.
+        bandera_z        : in  std_logic;
+
+        -- Órdenes para el contador de programa y el registro de instrucción.
+        pc_inc           : out std_logic;
+        pc_load          : out std_logic;
+        ir_load          : out std_logic;
+
+        -- Órdenes para escribir en el banco de registros.
+        banco_escribir   : out std_logic;
+        sel_dato_banco   : out std_logic_vector(1 downto 0);
+
+        -- Permite que el registro Z capture la salida "cero" de la ALU.
+        z_escribir       : out std_logic;
+
+        -- Órdenes hacia interfaz_io.
+        leer             : out std_logic;
+        escribir         : out std_logic
+    );
+end entity unidad_control;
+
