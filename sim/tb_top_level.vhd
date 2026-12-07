@@ -66,3 +66,16 @@ begin
     rd     <= instruccion_ir(11 downto 10);
     rs     <= instruccion_ir(9 downto 8);
     k      <= instruccion_ir(7 downto 0);
+
+    -- 6. Contador de programa.
+    -- La dirección actual sale hacia la ROM. En JMP o JZ, el destino
+    -- de salto llega desde el campo K de la instrucción guardada.
+    u_pc : entity work.pc
+        port map (
+            clk       => clk,
+            reset     => reset,
+            pc_inc    => pc_inc,
+            pc_load   => pc_load,
+            jump_addr => k,
+            pc_out    => direccion_programa
+        );
