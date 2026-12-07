@@ -36,3 +36,34 @@ entity interfaz_io is
     );
 end entity interfaz_io;
 
+architecture rtl of interfaz_io is
+
+    -- Asignamos nombres a las direcciones para que el mapa sea legible.
+    constant DIR_SW_LUZ     : std_logic_vector(7 downto 0) := x"F0";
+    constant DIR_SW_VENT    : std_logic_vector(7 downto 0) := x"F1";
+    constant DIR_SW_MODO    : std_logic_vector(7 downto 0) := x"F2";
+    constant DIR_SAL_LUZ    : std_logic_vector(7 downto 0) := x"F3";
+    constant DIR_SAL_VENT   : std_logic_vector(7 downto 0) := x"F4";
+
+    signal es_ram : std_logic;
+
+    -- Los switches físicos pueden cambiar entre dos flancos del reloj.
+    -- Cada entrada pasa por dos registros antes de que la lea la CPU.
+    signal sw_etapa_1 : std_logic_vector(2 downto 0);
+    signal sw_etapa_2 : std_logic_vector(2 downto 0);
+
+    -- Aquí conservamos el byte leído de un puerto hasta LOAD_REG.
+    signal lectura_puerto : std_logic_vector(7 downto 0);
+
+begin
+
+    -- 1. Decodificación de RAM.
+    -- Las direcciones menores que 240 van de 0x00 a 0xEF.
+    es_ram <= '1' when unsigned(direccion) < 240 else '0';
+
+    -- Estas órdenes son combinacionales: deben llegar a la RAM
+    -- ANTES del flanco en que la RAM realiza la lectura o escritura.
+    ram_habilitar <= es_ram and (leer or escribir) and (not reset);
+    ram_escribir  <= es_ram and escribir and (not reset);
+
+  
