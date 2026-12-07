@@ -31,4 +31,8 @@ architecture rtl of banco_registros is
 
 begin
 
-  
+    -- 2. Lectura combinacional: ambas salidas están disponibles a la vez.
+    -- Por ejemplo, con sel_rd = "00" y sel_rs = "01",
+    -- dato_a muestra el contenido de R0 y dato_b el contenido de R1.
+    dato_a <= registros(to_integer(unsigned(sel_rd)));
+    dato_b <= registros(to_integer(unsigned(sel_rs)));
