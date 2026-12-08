@@ -1,34 +1,66 @@
+
 library ieee;
 use ieee.std_logic_1164.all;
 
--- El testbench no necesita puertos externos.
--- Él mismo genera las entradas y observa las salidas del microcontrolador.
 entity tb_top_level is
+
+    -- Activar en true para verificar los intervalos
+    -- completos de tres segundos del modo automatico.
+    generic (
+        PRUEBA_LARGA : boolean := false
+    );
+
 end entity tb_top_level;
 
 architecture simulacion of tb_top_level is
 
-    -- Empezamos en reset para que el primer flanco lleve al PC a cero
-    -- y coloque la unidad de control en FETCH_DIR.
+    -- 1. Senales de entrada del microcontrolador.
+
     signal clk   : std_logic := '0';
     signal reset : std_logic := '1';
 
-    -- Este programa comprueba CPU y RAM. Dejamos los switches en cero.
     signal sw_luz         : std_logic := '0';
     signal sw_ventilacion : std_logic := '0';
     signal sw_modo        : std_logic := '0';
 
-    -- Estas señales las maneja el circuito que estamos probando.
+    -- 2. Senales de salida que vamos a comprobar.
+
     signal salida_luz         : std_logic;
     signal salida_ventilacion : std_logic;
 
-    constant SEMIPERIODO : time := 5 ns;
+    -- 3. Reloj de 50 MHz.
+    -- Periodo completo = 20 ns.
+
+    constant PERIODO : time := 20 ns;
+
+    -- Duracion calculada de cada fase automatica.
+    constant TIEMPO_AUTO : time := 150012245 * PERIODO;
+
+    signal fin : boolean := false;
 
 begin
 
-    -- 1. Instanciamos el microcontrolador completo.
-    -- Dentro de esta instancia están el PC, la ROM, el IR, el banco,
-    -- la ALU, la RAM, la interfaz de E/S y la unidad de control.
+    -- ==========================================
+    -- 4. GENERACION DEL RELOJ
+    -- ==========================================
+
+    proceso_reloj : process
+    begin
+        while not fin loop
+            clk <= '0';
+            wait for PERIODO / 2;
+
+            clk <= '1';
+            wait for PERIODO / 2;
+        end loop;
+
+        wait;
+    end process;
+
+    -- ==========================================
+    -- 5. INSTANCIA DEL MICROCOUTROLADOR
+    -- ==========================================
+
     micro : entity work.top_level
         port map (
             clk                => clk,
@@ -40,68 +72,195 @@ begin
             salida_ventilacion => salida_ventilacion
         );
 
+    -- ==========================================
+    -- 6. PROCESO DE PRUEBAS
+    -- ==========================================
+
     pruebas : process
 
-        -- Un pulso genera un flanco de subida y uno de bajada.
-        -- Cuando regresa el procedimiento, las salidas ya tuvieron
-        -- medio período para reflejar la acción del flanco de subida.
-        procedure pulso is
+        variable inicio_fase : time;
+
+        -- Procedimiento reutilizable.
+        -- Asigna los switches y comprueba las salidas.
+
+        procedure probar_manual (
+            luz  : std_logic;
+            vent : std_logic
+        ) is
         begin
-            wait for SEMIPERIODO;
-            clk <= '1';
-            wait for SEMIPERIODO;
-            clk <= '0';
+
+            sw_luz         <= luz;
+            sw_ventilacion <= vent;
+
+            -- Permitimos que la CPU lea los switches
+            -- y ejecute las instrucciones LOAD y STORE.
+
+            wait for 2 us;
+
+            assert salida_luz = luz
+                report "Error en iluminacion manual"
+                severity failure;
+
+            assert salida_ventilacion = vent
+                report "Error en ventilacion manual"
+                severity failure;
+
         end procedure;
 
     begin
 
-        -- 2. Aplicamos el reinicio síncrono durante un flanco.
-        pulso;
+        -- ==========================================
+        -- PRUEBA INICIAL: RESET
+        -- ==========================================
 
-        assert salida_luz = '0' and salida_ventilacion = '0'
-            report "Fallo: las salidas deben estar apagadas tras el reset."
+        reset <= '1';
+
+        wait until rising_edge(clk);
+        wait for 1 ns;
+
+        assert salida_luz = '0' and
+               salida_ventilacion = '0'
+            report "Error en reset inicial"
             severity failure;
 
-        -- 3. Liberamos el reinicio. Desde aquí la CPU ejecuta la ROM.
-        -- El testbench solamente proporciona el reloj.
         reset <= '0';
 
-        -- En la ruta correcta se ejecutan diez instrucciones:
-        -- nueve de cuatro ciclos y un LOAD de cinco ciclos.
-        -- Por tanto, la luz debe encenderse en el ciclo 41.
-        for ciclo in 1 to 40 loop
-            pulso;
+        -- ==========================================
+        -- PRUEBAS DEL MODO MANUAL
+        -- ==========================================
 
-            assert salida_luz = '0'
-                report "Fallo: la luz se encendio antes del STORE de confirmacion."
-                severity failure;
+        sw_modo <= '0';
 
-            assert salida_ventilacion = '0'
-                report "Fallo: se modifico la salida de ventilacion."
-                severity failure;
-        end loop;
+        probar_manual('0', '0');
+        probar_manual('1', '0');
+        probar_manual('0', '1');
+        probar_manual('1', '1');
+        probar_manual('0', '0');
 
-        -- 4. Este flanco completa STORE R0, 0xF3.
-        pulso;
-
-        assert salida_luz = '1' and salida_ventilacion = '0'
-            report "Fallo: en el ciclo 41 se esperaba luz encendida y ventilacion apagada."
-            severity failure;
-
-        -- 5. Dejamos ejecutar dos vueltas del JMP final.
-        -- La interfaz debe conservar el valor escrito en la salida.
-        for ciclo in 1 to 8 loop
-            pulso;
-
-            assert salida_luz = '1' and salida_ventilacion = '0'
-                report "Fallo: las salidas cambiaron durante el salto final."
-                severity failure;
-        end loop;
-
-        report "Prueba de integracion completada correctamente."
+        report "Modo manual: pruebas correctas"
             severity note;
 
+        -- ==========================================
+        -- PRUEBA DEL MODO AUTOMATICO
+        -- ==========================================
+
+        sw_modo <= '1';
+
+        -- Esperamos que el programa active ambas salidas.
+
+        wait until salida_ventilacion = '1' for 2 us;
+
+        assert salida_luz = '1' and
+               salida_ventilacion = '1'
+            report "Error al ingresar al modo automatico"
+            severity failure;
+
+        inicio_fase := now;
+
+        report "Modo automatico: activacion correcta"
+            severity note;
+
+        -- Los interruptores individuales deben
+        -- dejar de controlar directamente las salidas.
+
+        sw_luz         <= '0';
+        sw_ventilacion <= '0';
+
+        wait for 2 us;
+
+        assert salida_luz = '1' and
+               salida_ventilacion = '1'
+            report "Error: las entradas alteran el modo automatico"
+            severity failure;
+
+        -- ==========================================
+        -- PRUEBA OPCIONAL DE TEMPORIZACION COMPLETA
+        -- ==========================================
+
+        if PRUEBA_LARGA then
+
+            wait until salida_ventilacion = '0'
+                for TIEMPO_AUTO + 1 us;
+
+            assert salida_luz = '0' and
+                   salida_ventilacion = '0'
+                report "Error en apagado automatico"
+                severity failure;
+
+            assert now - inicio_fase = TIEMPO_AUTO
+                report "Error en tiempo de encendido"
+                severity failure;
+
+            inicio_fase := now;
+
+            wait until salida_ventilacion = '1'
+                for TIEMPO_AUTO + 1 us;
+
+            assert salida_luz = '1' and
+                   salida_ventilacion = '1'
+                report "Error en reencendido automatico"
+                severity failure;
+
+            assert now - inicio_fase = TIEMPO_AUTO
+                report "Error en tiempo de apagado"
+                severity failure;
+
+            report "Temporizacion automatica correcta"
+                severity note;
+
+        end if;
+
+        -- ==========================================
+        -- REGRESO AL MODO MANUAL
+        -- ==========================================
+
+        sw_modo <= '0';
+
+        -- El programa consulta el modo durante
+        -- la temporizacion, aproximadamente cada 16 ms.
+
+        wait until salida_luz = '0' and
+                   salida_ventilacion = '0' for 17 ms;
+
+        assert salida_luz = '0' and
+               salida_ventilacion = '0'
+            report "Error al regresar al modo manual"
+            severity failure;
+
+        probar_manual('1', '0');
+        probar_manual('0', '1');
+        probar_manual('1', '1');
+
+        -- ==========================================
+        -- PRUEBA FINAL DEL RESET
+        -- ==========================================
+
+        reset <= '1';
+
+        wait until rising_edge(clk);
+        wait for 1 ns;
+
+        assert salida_luz = '0' and
+               salida_ventilacion = '0'
+            report "Error: el reset no apaga las salidas"
+            severity failure;
+
+        -- Liberamos el reset para verificar que
+        -- el programa puede comenzar nuevamente.
+
+        sw_luz         <= '0';
+        sw_ventilacion <= '0';
+        reset          <= '0';
+
+        probar_manual('0', '0');
+
+        report "Todas las pruebas habilitadas finalizaron correctamente"
+            severity note;
+
+        fin <= true;
+
         wait;
+
     end process;
 
 end architecture simulacion;
