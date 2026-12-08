@@ -1,0 +1,13 @@
+
+State Machine - |top_level|unidad_control:u_control|estado_actual
+Name estado_actual.EXEC_JZ estado_actual.EXEC_JMP estado_actual.EXEC_STORE estado_actual.LOAD_REG estado_actual.LOAD_DIR estado_actual.EXEC_ALU estado_actual.EXEC_LDI estado_actual.DECODE estado_actual.FETCH_IR estado_actual.FETCH_DIR 
+estado_actual.FETCH_DIR 0 0 0 0 0 0 0 0 0 0 
+estado_actual.FETCH_IR 0 0 0 0 0 0 0 0 1 1 
+estado_actual.DECODE 0 0 0 0 0 0 0 1 0 1 
+estado_actual.EXEC_LDI 0 0 0 0 0 0 1 0 0 1 
+estado_actual.EXEC_ALU 0 0 0 0 0 1 0 0 0 1 
+estado_actual.LOAD_DIR 0 0 0 0 1 0 0 0 0 1 
+estado_actual.LOAD_REG 0 0 0 1 0 0 0 0 0 1 
+estado_actual.EXEC_STORE 0 0 1 0 0 0 0 0 0 1 
+estado_actual.EXEC_JMP 0 1 0 0 0 0 0 0 0 1 
+estado_actual.EXEC_JZ 1 0 0 0 0 0 0 0 0 1 
