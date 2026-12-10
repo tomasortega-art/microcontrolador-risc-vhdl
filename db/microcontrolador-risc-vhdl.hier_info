@@ -1,4 +1,21 @@
-|top_level
+|top_level_fpga
+clk => top_level:micro.clk
+clk => inicio[0].CLK
+clk => inicio[1].CLK
+clk => inicio[2].CLK
+clk => inicio[3].CLK
+clk => inicio[4].CLK
+clk => inicio[5].CLK
+clk => inicio[6].CLK
+clk => inicio[7].CLK
+sw_luz => top_level:micro.sw_luz
+sw_ventilacion => top_level:micro.sw_ventilacion
+sw_modo => top_level:micro.sw_modo
+salida_luz << salida_luz.DB_MAX_OUTPUT_PORT_TYPE
+salida_ventilacion << salida_ventilacion.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|top_level_fpga|top_level:micro
 clk => pc:u_pc.clk
 clk => bandera_z.CLK
 clk => rom_programa:u_rom.clk
@@ -19,7 +36,7 @@ salida_luz <= interfaz_io:u_interfaz.salida_luz
 salida_ventilacion <= interfaz_io:u_interfaz.salida_ventilacion
 
 
-|top_level|pc:u_pc
+|top_level_fpga|top_level:micro|pc:u_pc
 clk => direccion[0].CLK
 clk => direccion[1].CLK
 clk => direccion[2].CLK
@@ -70,7 +87,7 @@ pc_out[6] <= direccion[6].DB_MAX_OUTPUT_PORT_TYPE
 pc_out[7] <= direccion[7].DB_MAX_OUTPUT_PORT_TYPE
 
 
-|top_level|rom_programa:u_rom
+|top_level_fpga|top_level:micro|rom_programa:u_rom
 clk => instruccion[0]~reg0.CLK
 clk => instruccion[1]~reg0.CLK
 clk => instruccion[2]~reg0.CLK
@@ -88,11 +105,11 @@ clk => instruccion[13]~reg0.CLK
 clk => instruccion[14]~reg0.CLK
 clk => instruccion[15]~reg0.CLK
 direccion[0] => Mux0.IN263
-direccion[0] => Mux1.IN134
+direccion[0] => Mux1.IN263
 direccion[0] => Mux2.IN263
 direccion[0] => Mux3.IN263
 direccion[0] => Mux4.IN263
-direccion[0] => Mux5.IN134
+direccion[0] => Mux5.IN263
 direccion[0] => Mux6.IN263
 direccion[0] => Mux7.IN263
 direccion[0] => Mux8.IN263
@@ -100,12 +117,15 @@ direccion[0] => Mux9.IN263
 direccion[0] => Mux10.IN263
 direccion[0] => Mux11.IN263
 direccion[0] => Mux12.IN263
+direccion[0] => Mux13.IN263
+direccion[0] => Mux14.IN263
+direccion[0] => Mux15.IN263
 direccion[1] => Mux0.IN262
-direccion[1] => Mux1.IN133
+direccion[1] => Mux1.IN262
 direccion[1] => Mux2.IN262
 direccion[1] => Mux3.IN262
 direccion[1] => Mux4.IN262
-direccion[1] => Mux5.IN133
+direccion[1] => Mux5.IN262
 direccion[1] => Mux6.IN262
 direccion[1] => Mux7.IN262
 direccion[1] => Mux8.IN262
@@ -113,10 +133,15 @@ direccion[1] => Mux9.IN262
 direccion[1] => Mux10.IN262
 direccion[1] => Mux11.IN262
 direccion[1] => Mux12.IN262
+direccion[1] => Mux13.IN262
+direccion[1] => Mux14.IN262
+direccion[1] => Mux15.IN262
 direccion[2] => Mux0.IN261
+direccion[2] => Mux1.IN261
 direccion[2] => Mux2.IN261
 direccion[2] => Mux3.IN261
 direccion[2] => Mux4.IN261
+direccion[2] => Mux5.IN261
 direccion[2] => Mux6.IN261
 direccion[2] => Mux7.IN261
 direccion[2] => Mux8.IN261
@@ -124,12 +149,15 @@ direccion[2] => Mux9.IN261
 direccion[2] => Mux10.IN261
 direccion[2] => Mux11.IN261
 direccion[2] => Mux12.IN261
+direccion[2] => Mux13.IN261
+direccion[2] => Mux14.IN261
+direccion[2] => Mux15.IN261
 direccion[3] => Mux0.IN260
-direccion[3] => Mux1.IN132
+direccion[3] => Mux1.IN260
 direccion[3] => Mux2.IN260
 direccion[3] => Mux3.IN260
 direccion[3] => Mux4.IN260
-direccion[3] => Mux5.IN132
+direccion[3] => Mux5.IN260
 direccion[3] => Mux6.IN260
 direccion[3] => Mux7.IN260
 direccion[3] => Mux8.IN260
@@ -137,12 +165,15 @@ direccion[3] => Mux9.IN260
 direccion[3] => Mux10.IN260
 direccion[3] => Mux11.IN260
 direccion[3] => Mux12.IN260
+direccion[3] => Mux13.IN260
+direccion[3] => Mux14.IN260
+direccion[3] => Mux15.IN260
 direccion[4] => Mux0.IN259
-direccion[4] => Mux1.IN131
+direccion[4] => Mux1.IN259
 direccion[4] => Mux2.IN259
 direccion[4] => Mux3.IN259
 direccion[4] => Mux4.IN259
-direccion[4] => Mux5.IN131
+direccion[4] => Mux5.IN259
 direccion[4] => Mux6.IN259
 direccion[4] => Mux7.IN259
 direccion[4] => Mux8.IN259
@@ -150,12 +181,15 @@ direccion[4] => Mux9.IN259
 direccion[4] => Mux10.IN259
 direccion[4] => Mux11.IN259
 direccion[4] => Mux12.IN259
+direccion[4] => Mux13.IN259
+direccion[4] => Mux14.IN259
+direccion[4] => Mux15.IN259
 direccion[5] => Mux0.IN258
-direccion[5] => Mux1.IN130
+direccion[5] => Mux1.IN258
 direccion[5] => Mux2.IN258
 direccion[5] => Mux3.IN258
 direccion[5] => Mux4.IN258
-direccion[5] => Mux5.IN130
+direccion[5] => Mux5.IN258
 direccion[5] => Mux6.IN258
 direccion[5] => Mux7.IN258
 direccion[5] => Mux8.IN258
@@ -163,12 +197,15 @@ direccion[5] => Mux9.IN258
 direccion[5] => Mux10.IN258
 direccion[5] => Mux11.IN258
 direccion[5] => Mux12.IN258
+direccion[5] => Mux13.IN258
+direccion[5] => Mux14.IN258
+direccion[5] => Mux15.IN258
 direccion[6] => Mux0.IN257
-direccion[6] => Mux1.IN129
+direccion[6] => Mux1.IN257
 direccion[6] => Mux2.IN257
 direccion[6] => Mux3.IN257
 direccion[6] => Mux4.IN257
-direccion[6] => Mux5.IN129
+direccion[6] => Mux5.IN257
 direccion[6] => Mux6.IN257
 direccion[6] => Mux7.IN257
 direccion[6] => Mux8.IN257
@@ -176,12 +213,15 @@ direccion[6] => Mux9.IN257
 direccion[6] => Mux10.IN257
 direccion[6] => Mux11.IN257
 direccion[6] => Mux12.IN257
+direccion[6] => Mux13.IN257
+direccion[6] => Mux14.IN257
+direccion[6] => Mux15.IN257
 direccion[7] => Mux0.IN256
-direccion[7] => Mux1.IN128
+direccion[7] => Mux1.IN256
 direccion[7] => Mux2.IN256
 direccion[7] => Mux3.IN256
 direccion[7] => Mux4.IN256
-direccion[7] => Mux5.IN128
+direccion[7] => Mux5.IN256
 direccion[7] => Mux6.IN256
 direccion[7] => Mux7.IN256
 direccion[7] => Mux8.IN256
@@ -189,6 +229,9 @@ direccion[7] => Mux9.IN256
 direccion[7] => Mux10.IN256
 direccion[7] => Mux11.IN256
 direccion[7] => Mux12.IN256
+direccion[7] => Mux13.IN256
+direccion[7] => Mux14.IN256
+direccion[7] => Mux15.IN256
 instruccion[0] <= instruccion[0]~reg0.DB_MAX_OUTPUT_PORT_TYPE
 instruccion[1] <= instruccion[1]~reg0.DB_MAX_OUTPUT_PORT_TYPE
 instruccion[2] <= instruccion[2]~reg0.DB_MAX_OUTPUT_PORT_TYPE
@@ -207,7 +250,7 @@ instruccion[14] <= instruccion[14]~reg0.DB_MAX_OUTPUT_PORT_TYPE
 instruccion[15] <= instruccion[15]~reg0.DB_MAX_OUTPUT_PORT_TYPE
 
 
-|top_level|ir:u_ir
+|top_level_fpga|top_level:micro|ir:u_ir
 clk => instruccion_guardada[0].CLK
 clk => instruccion_guardada[1].CLK
 clk => instruccion_guardada[2].CLK
@@ -290,7 +333,7 @@ instruccion_out[14] <= instruccion_guardada[14].DB_MAX_OUTPUT_PORT_TYPE
 instruccion_out[15] <= instruccion_guardada[15].DB_MAX_OUTPUT_PORT_TYPE
 
 
-|top_level|banco_registros:u_banco
+|top_level_fpga|top_level:micro|banco_registros:u_banco
 clk => registros~10.CLK
 clk => registros~0.CLK
 clk => registros~1.CLK
@@ -347,7 +390,7 @@ dato_b[6] <= registros.PORTBDATAOUT6
 dato_b[7] <= registros.PORTBDATAOUT7
 
 
-|top_level|alu:u_alu
+|top_level_fpga|top_level:micro|alu:u_alu
 dato_a[0] => Add0.IN8
 dato_a[0] => Add1.IN16
 dato_a[0] => resultado_alu.IN0
@@ -479,7 +522,7 @@ resultado[7] <= Mux0.DB_MAX_OUTPUT_PORT_TYPE
 cero <= Equal0.DB_MAX_OUTPUT_PORT_TYPE
 
 
-|top_level|ram_datos:u_ram
+|top_level_fpga|top_level:micro|ram_datos:u_ram
 clk => memoria~16.CLK
 clk => memoria~0.CLK
 clk => memoria~1.CLK
@@ -574,7 +617,7 @@ dato_salida[6] <= dato_salida[6]~reg0.DB_MAX_OUTPUT_PORT_TYPE
 dato_salida[7] <= dato_salida[7]~reg0.DB_MAX_OUTPUT_PORT_TYPE
 
 
-|top_level|interfaz_io:u_interfaz
+|top_level_fpga|top_level:micro|interfaz_io:u_interfaz
 clk => salida_ventilacion~reg0.CLK
 clk => salida_luz~reg0.CLK
 clk => lectura_puerto[0].CLK
@@ -696,7 +739,7 @@ salida_luz <= salida_luz~reg0.DB_MAX_OUTPUT_PORT_TYPE
 salida_ventilacion <= salida_ventilacion~reg0.DB_MAX_OUTPUT_PORT_TYPE
 
 
-|top_level|unidad_control:u_control
+|top_level_fpga|top_level:micro|unidad_control:u_control
 clk => estado_actual~1.DATAIN
 reset => estado_actual.OUTPUTSELECT
 reset => estado_actual.OUTPUTSELECT

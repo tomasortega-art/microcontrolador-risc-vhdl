@@ -1,4 +1,3 @@
-
 library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
@@ -13,8 +12,11 @@ end entity rom_programa;
 
 architecture rtl of rom_programa is
 
-    -- ROM de 256 posiciones de 16 bits.
-    type memoria_t is array (0 to 255)
+    -- ROM optimizada de 43 posiciones de 16 bits.
+    -- Conservamos exclusivamente las instrucciones utilizadas.
+    -- El bus de direccionamiento permanece de 8 bits.
+
+    type memoria_t is array (0 to 42)
         of std_logic_vector(15 downto 0);
 
     constant programa : memoria_t := (
@@ -135,22 +137,50 @@ architecture rtl of rom_programa is
 
         40 => x"2000", -- LOAD R0, RAM[0x00]
         41 => x"8100", -- XOR R0, R1
-        42 => x"A014", -- Volver a actualizar salidas
-
-        -- Posiciones no utilizadas.
-        others => x"A008"
+        42 => x"A014"  -- Volver a actualizar salidas
 
     );
 
 begin
 
-    -- Lectura sincrona de la memoria de programa.
+    -- ==============================================
+    -- 8. LECTURA SINCRONA Y VALIDACION DE DIRECCIONES
+    -- ==============================================
+
     process (clk)
+
+        -- Convierte la direccion de 8 bits del PC
+        -- en un indice numerico.
+
+        variable indice : natural range 0 to 255;
+
     begin
+
         if rising_edge(clk) then
-            instruccion <=
-                programa(to_integer(unsigned(direccion)));
+
+            indice := to_integer(unsigned(direccion));
+
+            -- Verificamos que la direccion corresponda
+            -- a una posicion existente de nuestra ROM.
+            -- programa'high representa el indice 42.
+
+            if indice <= programa'high then
+
+                instruccion <= programa(indice);
+
+            else
+
+                -- Si la direccion esta fuera del rango,
+                -- entregamos un salto al bucle de error.
+                -- No necesitamos almacenar posiciones
+                -- adicionales para realizar esta accion.
+
+                instruccion <= x"A008";
+
+            end if;
+
         end if;
+
     end process;
 
 end architecture rtl;

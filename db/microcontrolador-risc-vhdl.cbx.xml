@@ -1,7 +1,7 @@
 <?xml version="1.0" ?>
 <LOG_ROOT>
 	<PROJECT NAME="microcontrolador-risc-vhdl">
-		<CBX_INST_ENTRY INSTANCE_NAME="|top_level|ram_datos:u_ram|altsyncram:memoria_rtl_0" CBX_FILE_NAME="altsyncram_jrg1.tdf"/>
-		<CBX_INST_ENTRY INSTANCE_NAME="|top_level|rom_programa:u_rom|altsyncram:Mux12_rtl_0" CBX_FILE_NAME="altsyncram_il11.tdf"/>
+		<CBX_INST_ENTRY INSTANCE_NAME="|top_level_fpga|top_level:micro|ram_datos:u_ram|altsyncram:memoria_rtl_0" CBX_FILE_NAME="altsyncram_jrg1.tdf"/>
+		<CBX_INST_ENTRY INSTANCE_NAME="|top_level_fpga|top_level:micro|rom_programa:u_rom|altsyncram:Mux15_rtl_0" CBX_FILE_NAME="altsyncram_t621.tdf"/>
 	</PROJECT>
 </LOG_ROOT>

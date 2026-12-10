@@ -1,5 +1,5 @@
 Analysis & Synthesis report for microcontrolador-risc-vhdl
-Mon Dec 07 17:10:26 2026
+Tue Dec 08 20:38:13 2026
 Quartus II 64-Bit Version 13.1.0 Build 162 10/23/2013 SJ Web Edition
 
 
@@ -14,16 +14,16 @@ Quartus II 64-Bit Version 13.1.0 Build 162 10/23/2013 SJ Web Edition
   6. Analysis & Synthesis Resource Usage Summary
   7. Analysis & Synthesis Resource Utilization by Entity
   8. Analysis & Synthesis RAM Summary
-  9. State Machine - |top_level|unidad_control:u_control|estado_actual
+  9. State Machine - |top_level_fpga|top_level:micro|unidad_control:u_control|estado_actual
  10. Registers Removed During Synthesis
  11. General Register Statistics
  12. Registers Added for RAM Pass-Through Logic
  13. Registers Packed Into Inferred Megafunctions
  14. Multiplexer Restructuring Statistics (Restructuring Performed)
- 15. Source assignments for ram_datos:u_ram|altsyncram:memoria_rtl_0|altsyncram_jrg1:auto_generated
- 16. Source assignments for rom_programa:u_rom|altsyncram:Mux12_rtl_0|altsyncram_il11:auto_generated
- 17. Parameter Settings for Inferred Entity Instance: ram_datos:u_ram|altsyncram:memoria_rtl_0
- 18. Parameter Settings for Inferred Entity Instance: rom_programa:u_rom|altsyncram:Mux12_rtl_0
+ 15. Source assignments for top_level:micro|ram_datos:u_ram|altsyncram:memoria_rtl_0|altsyncram_jrg1:auto_generated
+ 16. Source assignments for top_level:micro|rom_programa:u_rom|altsyncram:Mux15_rtl_0|altsyncram_t621:auto_generated
+ 17. Parameter Settings for Inferred Entity Instance: top_level:micro|ram_datos:u_ram|altsyncram:memoria_rtl_0
+ 18. Parameter Settings for Inferred Entity Instance: top_level:micro|rom_programa:u_rom|altsyncram:Mux15_rtl_0
  19. altsyncram Parameter Settings by Entity Instance
  20. Elapsed Time Per Partition
  21. Analysis & Synthesis Messages
@@ -52,18 +52,18 @@ applicable agreement for further details.
 +---------------------------------------------------------------------------------+
 ; Analysis & Synthesis Summary                                                    ;
 +------------------------------------+--------------------------------------------+
-; Analysis & Synthesis Status        ; Successful - Mon Dec 07 17:10:26 2026      ;
+; Analysis & Synthesis Status        ; Successful - Tue Dec 08 20:38:13 2026      ;
 ; Quartus II 64-Bit Version          ; 13.1.0 Build 162 10/23/2013 SJ Web Edition ;
 ; Revision Name                      ; microcontrolador-risc-vhdl                 ;
-; Top-level Entity Name              ; top_level                                  ;
+; Top-level Entity Name              ; top_level_fpga                             ;
 ; Family                             ; Cyclone III                                ;
-; Total logic elements               ; 241                                        ;
-;     Total combinational functions  ; 201                                        ;
-;     Dedicated logic registers      ; 111                                        ;
-; Total registers                    ; 111                                        ;
-; Total pins                         ; 7                                          ;
+; Total logic elements               ; 250                                        ;
+;     Total combinational functions  ; 202                                        ;
+;     Dedicated logic registers      ; 118                                        ;
+; Total registers                    ; 118                                        ;
+; Total pins                         ; 6                                          ;
 ; Total virtual pins                 ; 0                                          ;
-; Total memory bits                  ; 3,968                                      ;
+; Total memory bits                  ; 5,760                                      ;
 ; Embedded Multiplier 9-bit elements ; 0                                          ;
 ; Total PLLs                         ; 0                                          ;
 +------------------------------------+--------------------------------------------+
@@ -75,8 +75,9 @@ applicable agreement for further details.
 ; Option                                                                     ; Setting            ; Default Value              ;
 +----------------------------------------------------------------------------+--------------------+----------------------------+
 ; Device                                                                     ; EP3C16F484C6       ;                            ;
-; Top-level entity name                                                      ; top_level          ; microcontrolador-risc-vhdl ;
+; Top-level entity name                                                      ; top_level_fpga     ; microcontrolador-risc-vhdl ;
 ; Family name                                                                ; Cyclone III        ; Cyclone IV GX              ;
+; Power-Up Don't Care                                                        ; Off                ; On                         ;
 ; Use smart compilation                                                      ; Off                ; Off                        ;
 ; Enable parallel Assembler and TimeQuest Timing Analyzer during compilation ; On                 ; On                         ;
 ; Enable compact report table                                                ; Off                ; Off                        ;
@@ -98,7 +99,6 @@ applicable agreement for further details.
 ; Parallel Synthesis                                                         ; On                 ; On                         ;
 ; DSP Block Balancing                                                        ; Auto               ; Auto                       ;
 ; NOT Gate Push-Back                                                         ; On                 ; On                         ;
-; Power-Up Don't Care                                                        ; On                 ; On                         ;
 ; Remove Redundant Logic Cells                                               ; Off                ; Off                        ;
 ; Remove Duplicate Registers                                                 ; On                 ; On                         ;
 ; Ignore CARRY Buffers                                                       ; Off                ; Off                        ;
@@ -173,33 +173,33 @@ applicable agreement for further details.
 +----------------------------+-------------+
 
 
-+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-; Analysis & Synthesis Source Files Read                                                                                                                                                                                                  ;
-+-----------------------------------------------+-----------------+-------------------------------------------------------+-----------------------------------------------------------------------------------------------------+---------+
-; File Name with User-Entered Path              ; Used in Netlist ; File Type                                             ; File Name with Absolute Path                                                                        ; Library ;
-+-----------------------------------------------+-----------------+-------------------------------------------------------+-----------------------------------------------------------------------------------------------------+---------+
-; top_level.vhd                                 ; yes             ; User VHDL File                                        ; C:/Users/acer/Documents/microcontrolador-risc-vhdl/top_level.vhd                                    ;         ;
-; src/perifericos/interfaz_io.vhd               ; yes             ; User VHDL File                                        ; C:/Users/acer/Documents/microcontrolador-risc-vhdl/src/perifericos/interfaz_io.vhd                  ;         ;
-; src/memoria/rom_programa.vhd                  ; yes             ; User VHDL File                                        ; C:/Users/acer/Documents/microcontrolador-risc-vhdl/src/memoria/rom_programa.vhd                     ;         ;
-; src/memoria/ram_datos.vhd                     ; yes             ; User VHDL File                                        ; C:/Users/acer/Documents/microcontrolador-risc-vhdl/src/memoria/ram_datos.vhd                        ;         ;
-; src/cpu/unidad_control.vhd                    ; yes             ; User VHDL File                                        ; C:/Users/acer/Documents/microcontrolador-risc-vhdl/src/cpu/unidad_control.vhd                       ;         ;
-; src/cpu/pc.vhd                                ; yes             ; User VHDL File                                        ; C:/Users/acer/Documents/microcontrolador-risc-vhdl/src/cpu/pc.vhd                                   ;         ;
-; src/cpu/ir.vhd                                ; yes             ; User VHDL File                                        ; C:/Users/acer/Documents/microcontrolador-risc-vhdl/src/cpu/ir.vhd                                   ;         ;
-; src/cpu/banco_registros.vhd                   ; yes             ; User VHDL File                                        ; C:/Users/acer/Documents/microcontrolador-risc-vhdl/src/cpu/banco_registros.vhd                      ;         ;
-; src/cpu/alu.vhd                               ; yes             ; User VHDL File                                        ; C:/Users/acer/Documents/microcontrolador-risc-vhdl/src/cpu/alu.vhd                                  ;         ;
-; altsyncram.tdf                                ; yes             ; Megafunction                                          ; c:/altera/13.1/quartus/libraries/megafunctions/altsyncram.tdf                                       ;         ;
-; stratix_ram_block.inc                         ; yes             ; Megafunction                                          ; c:/altera/13.1/quartus/libraries/megafunctions/stratix_ram_block.inc                                ;         ;
-; lpm_mux.inc                                   ; yes             ; Megafunction                                          ; c:/altera/13.1/quartus/libraries/megafunctions/lpm_mux.inc                                          ;         ;
-; lpm_decode.inc                                ; yes             ; Megafunction                                          ; c:/altera/13.1/quartus/libraries/megafunctions/lpm_decode.inc                                       ;         ;
-; aglobal131.inc                                ; yes             ; Megafunction                                          ; c:/altera/13.1/quartus/libraries/megafunctions/aglobal131.inc                                       ;         ;
-; a_rdenreg.inc                                 ; yes             ; Megafunction                                          ; c:/altera/13.1/quartus/libraries/megafunctions/a_rdenreg.inc                                        ;         ;
-; altrom.inc                                    ; yes             ; Megafunction                                          ; c:/altera/13.1/quartus/libraries/megafunctions/altrom.inc                                           ;         ;
-; altram.inc                                    ; yes             ; Megafunction                                          ; c:/altera/13.1/quartus/libraries/megafunctions/altram.inc                                           ;         ;
-; altdpram.inc                                  ; yes             ; Megafunction                                          ; c:/altera/13.1/quartus/libraries/megafunctions/altdpram.inc                                         ;         ;
-; db/altsyncram_jrg1.tdf                        ; yes             ; Auto-Generated Megafunction                           ; C:/Users/acer/Documents/microcontrolador-risc-vhdl/db/altsyncram_jrg1.tdf                           ;         ;
-; db/altsyncram_il11.tdf                        ; yes             ; Auto-Generated Megafunction                           ; C:/Users/acer/Documents/microcontrolador-risc-vhdl/db/altsyncram_il11.tdf                           ;         ;
-; microcontrolador-risc-vhdl.top_level0.rtl.mif ; yes             ; Auto-Generated Auto-Found Memory Initialization File  ; C:/Users/acer/Documents/microcontrolador-risc-vhdl/db/microcontrolador-risc-vhdl.top_level0.rtl.mif ;         ;
-+-----------------------------------------------+-----------------+-------------------------------------------------------+-----------------------------------------------------------------------------------------------------+---------+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                                           ;
++----------------------------------+-----------------+------------------------------+------------------------------------------------------------------------------------+---------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type                    ; File Name with Absolute Path                                                       ; Library ;
++----------------------------------+-----------------+------------------------------+------------------------------------------------------------------------------------+---------+
+; top_level.vhd                    ; yes             ; User VHDL File               ; C:/Users/acer/Documents/microcontrolador-risc-vhdl/top_level.vhd                   ;         ;
+; top_level_fpga.vhd               ; yes             ; User VHDL File               ; C:/Users/acer/Documents/microcontrolador-risc-vhdl/top_level_fpga.vhd              ;         ;
+; src/perifericos/interfaz_io.vhd  ; yes             ; User VHDL File               ; C:/Users/acer/Documents/microcontrolador-risc-vhdl/src/perifericos/interfaz_io.vhd ;         ;
+; src/memoria/rom_programa.vhd     ; yes             ; User VHDL File               ; C:/Users/acer/Documents/microcontrolador-risc-vhdl/src/memoria/rom_programa.vhd    ;         ;
+; src/memoria/ram_datos.vhd        ; yes             ; User VHDL File               ; C:/Users/acer/Documents/microcontrolador-risc-vhdl/src/memoria/ram_datos.vhd       ;         ;
+; src/cpu/unidad_control.vhd       ; yes             ; User VHDL File               ; C:/Users/acer/Documents/microcontrolador-risc-vhdl/src/cpu/unidad_control.vhd      ;         ;
+; src/cpu/pc.vhd                   ; yes             ; User VHDL File               ; C:/Users/acer/Documents/microcontrolador-risc-vhdl/src/cpu/pc.vhd                  ;         ;
+; src/cpu/ir.vhd                   ; yes             ; User VHDL File               ; C:/Users/acer/Documents/microcontrolador-risc-vhdl/src/cpu/ir.vhd                  ;         ;
+; src/cpu/banco_registros.vhd      ; yes             ; User VHDL File               ; C:/Users/acer/Documents/microcontrolador-risc-vhdl/src/cpu/banco_registros.vhd     ;         ;
+; src/cpu/alu.vhd                  ; yes             ; User VHDL File               ; C:/Users/acer/Documents/microcontrolador-risc-vhdl/src/cpu/alu.vhd                 ;         ;
+; altsyncram.tdf                   ; yes             ; Megafunction                 ; c:/altera/13.1/quartus/libraries/megafunctions/altsyncram.tdf                      ;         ;
+; stratix_ram_block.inc            ; yes             ; Megafunction                 ; c:/altera/13.1/quartus/libraries/megafunctions/stratix_ram_block.inc               ;         ;
+; lpm_mux.inc                      ; yes             ; Megafunction                 ; c:/altera/13.1/quartus/libraries/megafunctions/lpm_mux.inc                         ;         ;
+; lpm_decode.inc                   ; yes             ; Megafunction                 ; c:/altera/13.1/quartus/libraries/megafunctions/lpm_decode.inc                      ;         ;
+; aglobal131.inc                   ; yes             ; Megafunction                 ; c:/altera/13.1/quartus/libraries/megafunctions/aglobal131.inc                      ;         ;
+; a_rdenreg.inc                    ; yes             ; Megafunction                 ; c:/altera/13.1/quartus/libraries/megafunctions/a_rdenreg.inc                       ;         ;
+; altrom.inc                       ; yes             ; Megafunction                 ; c:/altera/13.1/quartus/libraries/megafunctions/altrom.inc                          ;         ;
+; altram.inc                       ; yes             ; Megafunction                 ; c:/altera/13.1/quartus/libraries/megafunctions/altram.inc                          ;         ;
+; altdpram.inc                     ; yes             ; Megafunction                 ; c:/altera/13.1/quartus/libraries/megafunctions/altdpram.inc                        ;         ;
+; db/altsyncram_jrg1.tdf           ; yes             ; Auto-Generated Megafunction  ; C:/Users/acer/Documents/microcontrolador-risc-vhdl/db/altsyncram_jrg1.tdf          ;         ;
+; db/altsyncram_t621.tdf           ; yes             ; Auto-Generated Megafunction  ; C:/Users/acer/Documents/microcontrolador-risc-vhdl/db/altsyncram_t621.tdf          ;         ;
++----------------------------------+-----------------+------------------------------+------------------------------------------------------------------------------------+---------+
 
 
 +---------------------------------------------------------+
@@ -207,67 +207,68 @@ applicable agreement for further details.
 +---------------------------------------------+-----------+
 ; Resource                                    ; Usage     ;
 +---------------------------------------------+-----------+
-; Estimated Total logic elements              ; 241       ;
+; Estimated Total logic elements              ; 250       ;
 ;                                             ;           ;
-; Total combinational functions               ; 201       ;
+; Total combinational functions               ; 202       ;
 ; Logic element usage by number of LUT inputs ;           ;
-;     -- 4 input functions                    ; 125       ;
-;     -- 3 input functions                    ; 30        ;
+;     -- 4 input functions                    ; 114       ;
+;     -- 3 input functions                    ; 42        ;
 ;     -- <=2 input functions                  ; 46        ;
 ;                                             ;           ;
 ; Logic elements by mode                      ;           ;
-;     -- normal mode                          ; 186       ;
+;     -- normal mode                          ; 187       ;
 ;     -- arithmetic mode                      ; 15        ;
 ;                                             ;           ;
-; Total registers                             ; 111       ;
-;     -- Dedicated logic registers            ; 111       ;
+; Total registers                             ; 118       ;
+;     -- Dedicated logic registers            ; 118       ;
 ;     -- I/O registers                        ; 0         ;
 ;                                             ;           ;
-; I/O pins                                    ; 7         ;
-; Total memory bits                           ; 3968      ;
+; I/O pins                                    ; 6         ;
+; Total memory bits                           ; 5760      ;
 ; Embedded Multiplier 9-bit elements          ; 0         ;
 ; Maximum fan-out node                        ; clk~input ;
-; Maximum fan-out                             ; 127       ;
-; Total fan-out                               ; 1167      ;
-; Average fan-out                             ; 3.41      ;
+; Maximum fan-out                             ; 141       ;
+; Total fan-out                               ; 1267      ;
+; Average fan-out                             ; 3.57      ;
 +---------------------------------------------+-----------+
 
 
-+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                        ;
-+-------------------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+-------------------------------------------------------------------------------------+--------------+
-; Compilation Hierarchy Node                ; LC Combinationals ; LC Registers ; Memory Bits ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; Full Hierarchy Name                                                                 ; Library Name ;
-+-------------------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+-------------------------------------------------------------------------------------+--------------+
-; |top_level                                ; 201 (21)          ; 111 (1)      ; 3968        ; 0            ; 0       ; 0         ; 7    ; 0            ; |top_level                                                                          ; work         ;
-;    |alu:u_alu|                            ; 55 (55)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_level|alu:u_alu                                                                ; work         ;
-;    |banco_registros:u_banco|              ; 36 (36)           ; 32 (32)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_level|banco_registros:u_banco                                                  ; work         ;
-;    |interfaz_io:u_interfaz|               ; 17 (17)           ; 9 (9)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_level|interfaz_io:u_interfaz                                                   ; work         ;
-;    |ir:u_ir|                              ; 14 (14)           ; 13 (13)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_level|ir:u_ir                                                                  ; work         ;
-;    |pc:u_pc|                              ; 18 (18)           ; 8 (8)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_level|pc:u_pc                                                                  ; work         ;
-;    |ram_datos:u_ram|                      ; 16 (16)           ; 33 (33)      ; 1920        ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_level|ram_datos:u_ram                                                          ; work         ;
-;       |altsyncram:memoria_rtl_0|          ; 0 (0)             ; 0 (0)        ; 1920        ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_level|ram_datos:u_ram|altsyncram:memoria_rtl_0                                 ; work         ;
-;          |altsyncram_jrg1:auto_generated| ; 0 (0)             ; 0 (0)        ; 1920        ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_level|ram_datos:u_ram|altsyncram:memoria_rtl_0|altsyncram_jrg1:auto_generated  ; work         ;
-;    |rom_programa:u_rom|                   ; 7 (7)             ; 5 (5)        ; 2048        ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_level|rom_programa:u_rom                                                       ; work         ;
-;       |altsyncram:Mux12_rtl_0|            ; 0 (0)             ; 0 (0)        ; 2048        ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_level|rom_programa:u_rom|altsyncram:Mux12_rtl_0                                ; work         ;
-;          |altsyncram_il11:auto_generated| ; 0 (0)             ; 0 (0)        ; 2048        ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_level|rom_programa:u_rom|altsyncram:Mux12_rtl_0|altsyncram_il11:auto_generated ; work         ;
-;    |unidad_control:u_control|             ; 17 (17)           ; 10 (10)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_level|unidad_control:u_control                                                 ; work         ;
-+-------------------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+-------------------------------------------------------------------------------------+--------------+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                                                ;
++----------------------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+----------------------------------------------------------------------------------------------------------+--------------+
+; Compilation Hierarchy Node                   ; LC Combinationals ; LC Registers ; Memory Bits ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; Full Hierarchy Name                                                                                      ; Library Name ;
++----------------------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+----------------------------------------------------------------------------------------------------------+--------------+
+; |top_level_fpga                              ; 202 (2)           ; 118 (8)      ; 5760        ; 0            ; 0       ; 0         ; 6    ; 0            ; |top_level_fpga                                                                                          ; work         ;
+;    |top_level:micro|                         ; 200 (21)          ; 110 (1)      ; 5760        ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_level_fpga|top_level:micro                                                                          ; work         ;
+;       |alu:u_alu|                            ; 55 (55)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_level_fpga|top_level:micro|alu:u_alu                                                                ; work         ;
+;       |banco_registros:u_banco|              ; 36 (36)           ; 32 (32)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_level_fpga|top_level:micro|banco_registros:u_banco                                                  ; work         ;
+;       |interfaz_io:u_interfaz|               ; 17 (17)           ; 9 (9)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_level_fpga|top_level:micro|interfaz_io:u_interfaz                                                   ; work         ;
+;       |ir:u_ir|                              ; 17 (17)           ; 16 (16)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_level_fpga|top_level:micro|ir:u_ir                                                                  ; work         ;
+;       |pc:u_pc|                              ; 17 (17)           ; 8 (8)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_level_fpga|top_level:micro|pc:u_pc                                                                  ; work         ;
+;       |ram_datos:u_ram|                      ; 16 (16)           ; 33 (33)      ; 1920        ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_level_fpga|top_level:micro|ram_datos:u_ram                                                          ; work         ;
+;          |altsyncram:memoria_rtl_0|          ; 0 (0)             ; 0 (0)        ; 1920        ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_level_fpga|top_level:micro|ram_datos:u_ram|altsyncram:memoria_rtl_0                                 ; work         ;
+;             |altsyncram_jrg1:auto_generated| ; 0 (0)             ; 0 (0)        ; 1920        ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_level_fpga|top_level:micro|ram_datos:u_ram|altsyncram:memoria_rtl_0|altsyncram_jrg1:auto_generated  ; work         ;
+;       |rom_programa:u_rom|                   ; 3 (3)             ; 1 (1)        ; 3840        ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_level_fpga|top_level:micro|rom_programa:u_rom                                                       ; work         ;
+;          |altsyncram:Mux15_rtl_0|            ; 0 (0)             ; 0 (0)        ; 3840        ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_level_fpga|top_level:micro|rom_programa:u_rom|altsyncram:Mux15_rtl_0                                ; work         ;
+;             |altsyncram_t621:auto_generated| ; 0 (0)             ; 0 (0)        ; 3840        ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_level_fpga|top_level:micro|rom_programa:u_rom|altsyncram:Mux15_rtl_0|altsyncram_t621:auto_generated ; work         ;
+;       |unidad_control:u_control|             ; 18 (18)           ; 10 (10)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_level_fpga|top_level:micro|unidad_control:u_control                                                 ; work         ;
++----------------------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+----------------------------------------------------------------------------------------------------------+--------------+
 Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
 
 
-+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-; Analysis & Synthesis RAM Summary                                                                                                                                                                                                 ;
-+-------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+------+-----------------------------------------------+
-; Name                                                                                ; Type ; Mode             ; Port A Depth ; Port A Width ; Port B Depth ; Port B Width ; Size ; MIF                                           ;
-+-------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+------+-----------------------------------------------+
-; ram_datos:u_ram|altsyncram:memoria_rtl_0|altsyncram_jrg1:auto_generated|ALTSYNCRAM  ; AUTO ; Simple Dual Port ; 240          ; 8            ; 240          ; 8            ; 1920 ; None                                          ;
-; rom_programa:u_rom|altsyncram:Mux12_rtl_0|altsyncram_il11:auto_generated|ALTSYNCRAM ; AUTO ; ROM              ; 256          ; 8            ; --           ; --           ; 2048 ; microcontrolador-risc-vhdl.top_level0.rtl.mif ;
-+-------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+------+-----------------------------------------------+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis RAM Summary                                                                                                                                                                                                                      ;
++-----------------------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+------+----------------------------------------------------+
+; Name                                                                                                ; Type ; Mode             ; Port A Depth ; Port A Width ; Port B Depth ; Port B Width ; Size ; MIF                                                ;
++-----------------------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+------+----------------------------------------------------+
+; top_level:micro|ram_datos:u_ram|altsyncram:memoria_rtl_0|altsyncram_jrg1:auto_generated|ALTSYNCRAM  ; AUTO ; Simple Dual Port ; 240          ; 8            ; 240          ; 8            ; 1920 ; None                                               ;
+; top_level:micro|rom_programa:u_rom|altsyncram:Mux15_rtl_0|altsyncram_t621:auto_generated|ALTSYNCRAM ; AUTO ; ROM              ; 256          ; 15           ; --           ; --           ; 3840 ; microcontrolador-risc-vhdl.top_level_fpga0.rtl.mif ;
++-----------------------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+------+----------------------------------------------------+
 
 
 Encoding Type:  One-Hot
 +------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-; State Machine - |top_level|unidad_control:u_control|estado_actual                                                                                                                                                                                                                  ;
+; State Machine - |top_level_fpga|top_level:micro|unidad_control:u_control|estado_actual                                                                                                                                                                                             ;
 +--------------------------+-----------------------+------------------------+--------------------------+------------------------+------------------------+------------------------+------------------------+----------------------+------------------------+-------------------------+
 ; Name                     ; estado_actual.EXEC_JZ ; estado_actual.EXEC_JMP ; estado_actual.EXEC_STORE ; estado_actual.LOAD_REG ; estado_actual.LOAD_DIR ; estado_actual.EXEC_ALU ; estado_actual.EXEC_LDI ; estado_actual.DECODE ; estado_actual.FETCH_IR ; estado_actual.FETCH_DIR ;
 +--------------------------+-----------------------+------------------------+--------------------------+------------------------+------------------------+------------------------+------------------------+----------------------+------------------------+-------------------------+
@@ -284,19 +285,15 @@ Encoding Type:  One-Hot
 +--------------------------+-----------------------+------------------------+--------------------------+------------------------+------------------------+------------------------+------------------------+----------------------+------------------------+-------------------------+
 
 
-+----------------------------------------------------------------------------------------------------+
-; Registers Removed During Synthesis                                                                 ;
-+---------------------------------------------+------------------------------------------------------+
-; Register name                               ; Reason for Removal                                   ;
-+---------------------------------------------+------------------------------------------------------+
-; rom_programa:u_rom|instruccion[6,7]         ; Merged with rom_programa:u_rom|instruccion[5]        ;
-; rom_programa:u_rom|instruccion[14]          ; Merged with rom_programa:u_rom|instruccion[8]        ;
-; ir:u_ir|instruccion_guardada[8]             ; Merged with ir:u_ir|instruccion_guardada[14]         ;
-; ir:u_ir|instruccion_guardada[6,7]           ; Merged with ir:u_ir|instruccion_guardada[5]          ;
-; interfaz_io:u_interfaz|lectura_puerto[2..7] ; Merged with interfaz_io:u_interfaz|lectura_puerto[1] ;
-; interfaz_io:u_interfaz|lectura_puerto[1]    ; Stuck at GND due to stuck port data_in               ;
-; Total Number of Removed Registers = 13      ;                                                      ;
-+---------------------------------------------+------------------------------------------------------+
++------------------------------------------------------------------------------------------------------------------------------------+
+; Registers Removed During Synthesis                                                                                                 ;
++-------------------------------------------------------------+----------------------------------------------------------------------+
+; Register name                                               ; Reason for Removal                                                   ;
++-------------------------------------------------------------+----------------------------------------------------------------------+
+; top_level:micro|interfaz_io:u_interfaz|lectura_puerto[2..7] ; Merged with top_level:micro|interfaz_io:u_interfaz|lectura_puerto[1] ;
+; top_level:micro|interfaz_io:u_interfaz|lectura_puerto[1]    ; Stuck at GND due to stuck port data_in                               ;
+; Total Number of Removed Registers = 7                       ;                                                                      ;
++-------------------------------------------------------------+----------------------------------------------------------------------+
 
 
 +------------------------------------------------------+
@@ -304,241 +301,241 @@ Encoding Type:  One-Hot
 +----------------------------------------------+-------+
 ; Statistic                                    ; Value ;
 +----------------------------------------------+-------+
-; Total registers                              ; 111   ;
+; Total registers                              ; 118   ;
 ; Number of registers using Synchronous Clear  ; 8     ;
 ; Number of registers using Synchronous Load   ; 0     ;
 ; Number of registers using Asynchronous Clear ; 0     ;
 ; Number of registers using Asynchronous Load  ; 0     ;
-; Number of registers using Clock Enable       ; 55    ;
+; Number of registers using Clock Enable       ; 56    ;
 ; Number of registers using Preset             ; 0     ;
 +----------------------------------------------+-------+
 
 
-+--------------------------------------------------------------------------+
-; Registers Added for RAM Pass-Through Logic                               ;
-+------------------------------------------+-------------------------------+
-; Register Name                            ; RAM Name                      ;
-+------------------------------------------+-------------------------------+
-; ram_datos:u_ram|memoria_rtl_0_bypass[0]  ; ram_datos:u_ram|memoria_rtl_0 ;
-; ram_datos:u_ram|memoria_rtl_0_bypass[1]  ; ram_datos:u_ram|memoria_rtl_0 ;
-; ram_datos:u_ram|memoria_rtl_0_bypass[2]  ; ram_datos:u_ram|memoria_rtl_0 ;
-; ram_datos:u_ram|memoria_rtl_0_bypass[3]  ; ram_datos:u_ram|memoria_rtl_0 ;
-; ram_datos:u_ram|memoria_rtl_0_bypass[4]  ; ram_datos:u_ram|memoria_rtl_0 ;
-; ram_datos:u_ram|memoria_rtl_0_bypass[5]  ; ram_datos:u_ram|memoria_rtl_0 ;
-; ram_datos:u_ram|memoria_rtl_0_bypass[6]  ; ram_datos:u_ram|memoria_rtl_0 ;
-; ram_datos:u_ram|memoria_rtl_0_bypass[7]  ; ram_datos:u_ram|memoria_rtl_0 ;
-; ram_datos:u_ram|memoria_rtl_0_bypass[8]  ; ram_datos:u_ram|memoria_rtl_0 ;
-; ram_datos:u_ram|memoria_rtl_0_bypass[9]  ; ram_datos:u_ram|memoria_rtl_0 ;
-; ram_datos:u_ram|memoria_rtl_0_bypass[10] ; ram_datos:u_ram|memoria_rtl_0 ;
-; ram_datos:u_ram|memoria_rtl_0_bypass[11] ; ram_datos:u_ram|memoria_rtl_0 ;
-; ram_datos:u_ram|memoria_rtl_0_bypass[12] ; ram_datos:u_ram|memoria_rtl_0 ;
-; ram_datos:u_ram|memoria_rtl_0_bypass[13] ; ram_datos:u_ram|memoria_rtl_0 ;
-; ram_datos:u_ram|memoria_rtl_0_bypass[14] ; ram_datos:u_ram|memoria_rtl_0 ;
-; ram_datos:u_ram|memoria_rtl_0_bypass[15] ; ram_datos:u_ram|memoria_rtl_0 ;
-; ram_datos:u_ram|memoria_rtl_0_bypass[16] ; ram_datos:u_ram|memoria_rtl_0 ;
-; ram_datos:u_ram|memoria_rtl_0_bypass[17] ; ram_datos:u_ram|memoria_rtl_0 ;
-; ram_datos:u_ram|memoria_rtl_0_bypass[18] ; ram_datos:u_ram|memoria_rtl_0 ;
-; ram_datos:u_ram|memoria_rtl_0_bypass[19] ; ram_datos:u_ram|memoria_rtl_0 ;
-; ram_datos:u_ram|memoria_rtl_0_bypass[20] ; ram_datos:u_ram|memoria_rtl_0 ;
-; ram_datos:u_ram|memoria_rtl_0_bypass[21] ; ram_datos:u_ram|memoria_rtl_0 ;
-; ram_datos:u_ram|memoria_rtl_0_bypass[22] ; ram_datos:u_ram|memoria_rtl_0 ;
-; ram_datos:u_ram|memoria_rtl_0_bypass[23] ; ram_datos:u_ram|memoria_rtl_0 ;
-; ram_datos:u_ram|memoria_rtl_0_bypass[24] ; ram_datos:u_ram|memoria_rtl_0 ;
-+------------------------------------------+-------------------------------+
++----------------------------------------------------------------------------------------------------------+
+; Registers Added for RAM Pass-Through Logic                                                               ;
++----------------------------------------------------------+-----------------------------------------------+
+; Register Name                                            ; RAM Name                                      ;
++----------------------------------------------------------+-----------------------------------------------+
+; top_level:micro|ram_datos:u_ram|memoria_rtl_0_bypass[0]  ; top_level:micro|ram_datos:u_ram|memoria_rtl_0 ;
+; top_level:micro|ram_datos:u_ram|memoria_rtl_0_bypass[1]  ; top_level:micro|ram_datos:u_ram|memoria_rtl_0 ;
+; top_level:micro|ram_datos:u_ram|memoria_rtl_0_bypass[2]  ; top_level:micro|ram_datos:u_ram|memoria_rtl_0 ;
+; top_level:micro|ram_datos:u_ram|memoria_rtl_0_bypass[3]  ; top_level:micro|ram_datos:u_ram|memoria_rtl_0 ;
+; top_level:micro|ram_datos:u_ram|memoria_rtl_0_bypass[4]  ; top_level:micro|ram_datos:u_ram|memoria_rtl_0 ;
+; top_level:micro|ram_datos:u_ram|memoria_rtl_0_bypass[5]  ; top_level:micro|ram_datos:u_ram|memoria_rtl_0 ;
+; top_level:micro|ram_datos:u_ram|memoria_rtl_0_bypass[6]  ; top_level:micro|ram_datos:u_ram|memoria_rtl_0 ;
+; top_level:micro|ram_datos:u_ram|memoria_rtl_0_bypass[7]  ; top_level:micro|ram_datos:u_ram|memoria_rtl_0 ;
+; top_level:micro|ram_datos:u_ram|memoria_rtl_0_bypass[8]  ; top_level:micro|ram_datos:u_ram|memoria_rtl_0 ;
+; top_level:micro|ram_datos:u_ram|memoria_rtl_0_bypass[9]  ; top_level:micro|ram_datos:u_ram|memoria_rtl_0 ;
+; top_level:micro|ram_datos:u_ram|memoria_rtl_0_bypass[10] ; top_level:micro|ram_datos:u_ram|memoria_rtl_0 ;
+; top_level:micro|ram_datos:u_ram|memoria_rtl_0_bypass[11] ; top_level:micro|ram_datos:u_ram|memoria_rtl_0 ;
+; top_level:micro|ram_datos:u_ram|memoria_rtl_0_bypass[12] ; top_level:micro|ram_datos:u_ram|memoria_rtl_0 ;
+; top_level:micro|ram_datos:u_ram|memoria_rtl_0_bypass[13] ; top_level:micro|ram_datos:u_ram|memoria_rtl_0 ;
+; top_level:micro|ram_datos:u_ram|memoria_rtl_0_bypass[14] ; top_level:micro|ram_datos:u_ram|memoria_rtl_0 ;
+; top_level:micro|ram_datos:u_ram|memoria_rtl_0_bypass[15] ; top_level:micro|ram_datos:u_ram|memoria_rtl_0 ;
+; top_level:micro|ram_datos:u_ram|memoria_rtl_0_bypass[16] ; top_level:micro|ram_datos:u_ram|memoria_rtl_0 ;
+; top_level:micro|ram_datos:u_ram|memoria_rtl_0_bypass[17] ; top_level:micro|ram_datos:u_ram|memoria_rtl_0 ;
+; top_level:micro|ram_datos:u_ram|memoria_rtl_0_bypass[18] ; top_level:micro|ram_datos:u_ram|memoria_rtl_0 ;
+; top_level:micro|ram_datos:u_ram|memoria_rtl_0_bypass[19] ; top_level:micro|ram_datos:u_ram|memoria_rtl_0 ;
+; top_level:micro|ram_datos:u_ram|memoria_rtl_0_bypass[20] ; top_level:micro|ram_datos:u_ram|memoria_rtl_0 ;
+; top_level:micro|ram_datos:u_ram|memoria_rtl_0_bypass[21] ; top_level:micro|ram_datos:u_ram|memoria_rtl_0 ;
+; top_level:micro|ram_datos:u_ram|memoria_rtl_0_bypass[22] ; top_level:micro|ram_datos:u_ram|memoria_rtl_0 ;
+; top_level:micro|ram_datos:u_ram|memoria_rtl_0_bypass[23] ; top_level:micro|ram_datos:u_ram|memoria_rtl_0 ;
+; top_level:micro|ram_datos:u_ram|memoria_rtl_0_bypass[24] ; top_level:micro|ram_datos:u_ram|memoria_rtl_0 ;
++----------------------------------------------------------+-----------------------------------------------+
 
 
-+-------------------------------------------------------------------------------------------+
-; Registers Packed Into Inferred Megafunctions                                              ;
-+---------------------------------------------------+--------------------------------+------+
-; Register Name                                     ; Megafunction                   ; Type ;
-+---------------------------------------------------+--------------------------------+------+
-; rom_programa:u_rom|instruccion[0,1,3,4,11..13,15] ; rom_programa:u_rom|Mux12_rtl_0 ; ROM  ;
-+---------------------------------------------------+--------------------------------+------+
++---------------------------------------------------------------------------------------------------------------------+
+; Registers Packed Into Inferred Megafunctions                                                                        ;
++-------------------------------------------------------------+------------------------------------------------+------+
+; Register Name                                               ; Megafunction                                   ; Type ;
++-------------------------------------------------------------+------------------------------------------------+------+
+; top_level:micro|rom_programa:u_rom|instruccion[0..8,10..15] ; top_level:micro|rom_programa:u_rom|Mux15_rtl_0 ; ROM  ;
++-------------------------------------------------------------+------------------------------------------------+------+
 
 
-+-----------------------------------------------------------------------------------------------------------------------------------------------------------------+
-; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                  ;
-+--------------------+-----------+---------------+----------------------+------------------------+------------+---------------------------------------------------+
-; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                        ;
-+--------------------+-----------+---------------+----------------------+------------------------+------------+---------------------------------------------------+
-; 3:1                ; 7 bits    ; 14 LEs        ; 7 LEs                ; 7 LEs                  ; Yes        ; |top_level|ir:u_ir|instruccion_guardada[10]       ;
-; 4:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; Yes        ; |top_level|pc:u_pc|direccion[7]                   ;
-; 3:1                ; 5 bits    ; 10 LEs        ; 5 LEs                ; 5 LEs                  ; No         ; |top_level|unidad_control:u_control|estado_actual ;
-; 3:1                ; 6 bits    ; 12 LEs        ; 12 LEs               ; 0 LEs                  ; No         ; |top_level|ir:u_ir|instruccion_guardada           ;
-; 5:1                ; 7 bits    ; 21 LEs        ; 14 LEs               ; 7 LEs                  ; No         ; |top_level|Mux4                                   ;
-; 16:1               ; 8 bits    ; 80 LEs        ; 32 LEs               ; 48 LEs                 ; No         ; |top_level|alu:u_alu|Mux2                         ;
-+--------------------+-----------+---------------+----------------------+------------------------+------------+---------------------------------------------------+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                                       ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                                             ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------------------------------------------+
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |top_level_fpga|top_level:micro|ir:u_ir|instruccion_guardada[12]       ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; Yes        ; |top_level_fpga|top_level:micro|pc:u_pc|direccion[3]                   ;
+; 3:1                ; 5 bits    ; 10 LEs        ; 5 LEs                ; 5 LEs                  ; No         ; |top_level_fpga|top_level:micro|unidad_control:u_control|estado_actual ;
+; 5:1                ; 7 bits    ; 21 LEs        ; 14 LEs               ; 7 LEs                  ; No         ; |top_level_fpga|top_level:micro|Mux1                                   ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |top_level_fpga|top_level:micro|ir:u_ir|instruccion_guardada           ;
+; 16:1               ; 8 bits    ; 80 LEs        ; 32 LEs               ; 48 LEs                 ; No         ; |top_level_fpga|top_level:micro|alu:u_alu|Mux0                         ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------------------------------------------+
 
 
-+------------------------------------------------------------------------------------------------+
-; Source assignments for ram_datos:u_ram|altsyncram:memoria_rtl_0|altsyncram_jrg1:auto_generated ;
-+---------------------------------+--------------------+------+----------------------------------+
-; Assignment                      ; Value              ; From ; To                               ;
-+---------------------------------+--------------------+------+----------------------------------+
-; OPTIMIZE_POWER_DURING_SYNTHESIS ; NORMAL_COMPILATION ; -    ; -                                ;
-+---------------------------------+--------------------+------+----------------------------------+
++----------------------------------------------------------------------------------------------------------------+
+; Source assignments for top_level:micro|ram_datos:u_ram|altsyncram:memoria_rtl_0|altsyncram_jrg1:auto_generated ;
++---------------------------------+--------------------+------+--------------------------------------------------+
+; Assignment                      ; Value              ; From ; To                                               ;
++---------------------------------+--------------------+------+--------------------------------------------------+
+; OPTIMIZE_POWER_DURING_SYNTHESIS ; NORMAL_COMPILATION ; -    ; -                                                ;
++---------------------------------+--------------------+------+--------------------------------------------------+
 
 
-+-------------------------------------------------------------------------------------------------+
-; Source assignments for rom_programa:u_rom|altsyncram:Mux12_rtl_0|altsyncram_il11:auto_generated ;
-+---------------------------------+--------------------+------+-----------------------------------+
-; Assignment                      ; Value              ; From ; To                                ;
-+---------------------------------+--------------------+------+-----------------------------------+
-; OPTIMIZE_POWER_DURING_SYNTHESIS ; NORMAL_COMPILATION ; -    ; -                                 ;
-+---------------------------------+--------------------+------+-----------------------------------+
++-----------------------------------------------------------------------------------------------------------------+
+; Source assignments for top_level:micro|rom_programa:u_rom|altsyncram:Mux15_rtl_0|altsyncram_t621:auto_generated ;
++---------------------------------+--------------------+------+---------------------------------------------------+
+; Assignment                      ; Value              ; From ; To                                                ;
++---------------------------------+--------------------+------+---------------------------------------------------+
+; OPTIMIZE_POWER_DURING_SYNTHESIS ; NORMAL_COMPILATION ; -    ; -                                                 ;
++---------------------------------+--------------------+------+---------------------------------------------------+
 
 
-+-------------------------------------------------------------------------------------------+
-; Parameter Settings for Inferred Entity Instance: ram_datos:u_ram|altsyncram:memoria_rtl_0 ;
-+------------------------------------+----------------------+-------------------------------+
-; Parameter Name                     ; Value                ; Type                          ;
-+------------------------------------+----------------------+-------------------------------+
-; BYTE_SIZE_BLOCK                    ; 8                    ; Untyped                       ;
-; AUTO_CARRY_CHAINS                  ; ON                   ; AUTO_CARRY                    ;
-; IGNORE_CARRY_BUFFERS               ; OFF                  ; IGNORE_CARRY                  ;
-; AUTO_CASCADE_CHAINS                ; ON                   ; AUTO_CASCADE                  ;
-; IGNORE_CASCADE_BUFFERS             ; OFF                  ; IGNORE_CASCADE                ;
-; WIDTH_BYTEENA                      ; 1                    ; Untyped                       ;
-; OPERATION_MODE                     ; DUAL_PORT            ; Untyped                       ;
-; WIDTH_A                            ; 8                    ; Untyped                       ;
-; WIDTHAD_A                          ; 8                    ; Untyped                       ;
-; NUMWORDS_A                         ; 240                  ; Untyped                       ;
-; OUTDATA_REG_A                      ; UNREGISTERED         ; Untyped                       ;
-; ADDRESS_ACLR_A                     ; NONE                 ; Untyped                       ;
-; OUTDATA_ACLR_A                     ; NONE                 ; Untyped                       ;
-; WRCONTROL_ACLR_A                   ; NONE                 ; Untyped                       ;
-; INDATA_ACLR_A                      ; NONE                 ; Untyped                       ;
-; BYTEENA_ACLR_A                     ; NONE                 ; Untyped                       ;
-; WIDTH_B                            ; 8                    ; Untyped                       ;
-; WIDTHAD_B                          ; 8                    ; Untyped                       ;
-; NUMWORDS_B                         ; 240                  ; Untyped                       ;
-; INDATA_REG_B                       ; CLOCK1               ; Untyped                       ;
-; WRCONTROL_WRADDRESS_REG_B          ; CLOCK1               ; Untyped                       ;
-; RDCONTROL_REG_B                    ; CLOCK1               ; Untyped                       ;
-; ADDRESS_REG_B                      ; CLOCK0               ; Untyped                       ;
-; OUTDATA_REG_B                      ; UNREGISTERED         ; Untyped                       ;
-; BYTEENA_REG_B                      ; CLOCK1               ; Untyped                       ;
-; INDATA_ACLR_B                      ; NONE                 ; Untyped                       ;
-; WRCONTROL_ACLR_B                   ; NONE                 ; Untyped                       ;
-; ADDRESS_ACLR_B                     ; NONE                 ; Untyped                       ;
-; OUTDATA_ACLR_B                     ; NONE                 ; Untyped                       ;
-; RDCONTROL_ACLR_B                   ; NONE                 ; Untyped                       ;
-; BYTEENA_ACLR_B                     ; NONE                 ; Untyped                       ;
-; WIDTH_BYTEENA_A                    ; 1                    ; Untyped                       ;
-; WIDTH_BYTEENA_B                    ; 1                    ; Untyped                       ;
-; RAM_BLOCK_TYPE                     ; AUTO                 ; Untyped                       ;
-; BYTE_SIZE                          ; 8                    ; Untyped                       ;
-; READ_DURING_WRITE_MODE_MIXED_PORTS ; OLD_DATA             ; Untyped                       ;
-; READ_DURING_WRITE_MODE_PORT_A      ; NEW_DATA_NO_NBE_READ ; Untyped                       ;
-; READ_DURING_WRITE_MODE_PORT_B      ; NEW_DATA_NO_NBE_READ ; Untyped                       ;
-; INIT_FILE                          ; UNUSED               ; Untyped                       ;
-; INIT_FILE_LAYOUT                   ; PORT_A               ; Untyped                       ;
-; MAXIMUM_DEPTH                      ; 0                    ; Untyped                       ;
-; CLOCK_ENABLE_INPUT_A               ; NORMAL               ; Untyped                       ;
-; CLOCK_ENABLE_INPUT_B               ; NORMAL               ; Untyped                       ;
-; CLOCK_ENABLE_OUTPUT_A              ; NORMAL               ; Untyped                       ;
-; CLOCK_ENABLE_OUTPUT_B              ; NORMAL               ; Untyped                       ;
-; CLOCK_ENABLE_CORE_A                ; USE_INPUT_CLKEN      ; Untyped                       ;
-; CLOCK_ENABLE_CORE_B                ; USE_INPUT_CLKEN      ; Untyped                       ;
-; ENABLE_ECC                         ; FALSE                ; Untyped                       ;
-; ECC_PIPELINE_STAGE_ENABLED         ; FALSE                ; Untyped                       ;
-; WIDTH_ECCSTATUS                    ; 3                    ; Untyped                       ;
-; DEVICE_FAMILY                      ; Cyclone III          ; Untyped                       ;
-; CBXI_PARAMETER                     ; altsyncram_jrg1      ; Untyped                       ;
-+------------------------------------+----------------------+-------------------------------+
++-----------------------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: top_level:micro|ram_datos:u_ram|altsyncram:memoria_rtl_0 ;
++------------------------------------+----------------------+-----------------------------------------------+
+; Parameter Name                     ; Value                ; Type                                          ;
++------------------------------------+----------------------+-----------------------------------------------+
+; BYTE_SIZE_BLOCK                    ; 8                    ; Untyped                                       ;
+; AUTO_CARRY_CHAINS                  ; ON                   ; AUTO_CARRY                                    ;
+; IGNORE_CARRY_BUFFERS               ; OFF                  ; IGNORE_CARRY                                  ;
+; AUTO_CASCADE_CHAINS                ; ON                   ; AUTO_CASCADE                                  ;
+; IGNORE_CASCADE_BUFFERS             ; OFF                  ; IGNORE_CASCADE                                ;
+; WIDTH_BYTEENA                      ; 1                    ; Untyped                                       ;
+; OPERATION_MODE                     ; DUAL_PORT            ; Untyped                                       ;
+; WIDTH_A                            ; 8                    ; Untyped                                       ;
+; WIDTHAD_A                          ; 8                    ; Untyped                                       ;
+; NUMWORDS_A                         ; 240                  ; Untyped                                       ;
+; OUTDATA_REG_A                      ; UNREGISTERED         ; Untyped                                       ;
+; ADDRESS_ACLR_A                     ; NONE                 ; Untyped                                       ;
+; OUTDATA_ACLR_A                     ; NONE                 ; Untyped                                       ;
+; WRCONTROL_ACLR_A                   ; NONE                 ; Untyped                                       ;
+; INDATA_ACLR_A                      ; NONE                 ; Untyped                                       ;
+; BYTEENA_ACLR_A                     ; NONE                 ; Untyped                                       ;
+; WIDTH_B                            ; 8                    ; Untyped                                       ;
+; WIDTHAD_B                          ; 8                    ; Untyped                                       ;
+; NUMWORDS_B                         ; 240                  ; Untyped                                       ;
+; INDATA_REG_B                       ; CLOCK1               ; Untyped                                       ;
+; WRCONTROL_WRADDRESS_REG_B          ; CLOCK1               ; Untyped                                       ;
+; RDCONTROL_REG_B                    ; CLOCK1               ; Untyped                                       ;
+; ADDRESS_REG_B                      ; CLOCK0               ; Untyped                                       ;
+; OUTDATA_REG_B                      ; UNREGISTERED         ; Untyped                                       ;
+; BYTEENA_REG_B                      ; CLOCK1               ; Untyped                                       ;
+; INDATA_ACLR_B                      ; NONE                 ; Untyped                                       ;
+; WRCONTROL_ACLR_B                   ; NONE                 ; Untyped                                       ;
+; ADDRESS_ACLR_B                     ; NONE                 ; Untyped                                       ;
+; OUTDATA_ACLR_B                     ; NONE                 ; Untyped                                       ;
+; RDCONTROL_ACLR_B                   ; NONE                 ; Untyped                                       ;
+; BYTEENA_ACLR_B                     ; NONE                 ; Untyped                                       ;
+; WIDTH_BYTEENA_A                    ; 1                    ; Untyped                                       ;
+; WIDTH_BYTEENA_B                    ; 1                    ; Untyped                                       ;
+; RAM_BLOCK_TYPE                     ; AUTO                 ; Untyped                                       ;
+; BYTE_SIZE                          ; 8                    ; Untyped                                       ;
+; READ_DURING_WRITE_MODE_MIXED_PORTS ; OLD_DATA             ; Untyped                                       ;
+; READ_DURING_WRITE_MODE_PORT_A      ; NEW_DATA_NO_NBE_READ ; Untyped                                       ;
+; READ_DURING_WRITE_MODE_PORT_B      ; NEW_DATA_NO_NBE_READ ; Untyped                                       ;
+; INIT_FILE                          ; UNUSED               ; Untyped                                       ;
+; INIT_FILE_LAYOUT                   ; PORT_A               ; Untyped                                       ;
+; MAXIMUM_DEPTH                      ; 0                    ; Untyped                                       ;
+; CLOCK_ENABLE_INPUT_A               ; NORMAL               ; Untyped                                       ;
+; CLOCK_ENABLE_INPUT_B               ; NORMAL               ; Untyped                                       ;
+; CLOCK_ENABLE_OUTPUT_A              ; NORMAL               ; Untyped                                       ;
+; CLOCK_ENABLE_OUTPUT_B              ; NORMAL               ; Untyped                                       ;
+; CLOCK_ENABLE_CORE_A                ; USE_INPUT_CLKEN      ; Untyped                                       ;
+; CLOCK_ENABLE_CORE_B                ; USE_INPUT_CLKEN      ; Untyped                                       ;
+; ENABLE_ECC                         ; FALSE                ; Untyped                                       ;
+; ECC_PIPELINE_STAGE_ENABLED         ; FALSE                ; Untyped                                       ;
+; WIDTH_ECCSTATUS                    ; 3                    ; Untyped                                       ;
+; DEVICE_FAMILY                      ; Cyclone III          ; Untyped                                       ;
+; CBXI_PARAMETER                     ; altsyncram_jrg1      ; Untyped                                       ;
++------------------------------------+----------------------+-----------------------------------------------+
 Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
 
 
-+-----------------------------------------------------------------------------------------------------+
-; Parameter Settings for Inferred Entity Instance: rom_programa:u_rom|altsyncram:Mux12_rtl_0          ;
-+------------------------------------+-----------------------------------------------+----------------+
-; Parameter Name                     ; Value                                         ; Type           ;
-+------------------------------------+-----------------------------------------------+----------------+
-; BYTE_SIZE_BLOCK                    ; 8                                             ; Untyped        ;
-; AUTO_CARRY_CHAINS                  ; ON                                            ; AUTO_CARRY     ;
-; IGNORE_CARRY_BUFFERS               ; OFF                                           ; IGNORE_CARRY   ;
-; AUTO_CASCADE_CHAINS                ; ON                                            ; AUTO_CASCADE   ;
-; IGNORE_CASCADE_BUFFERS             ; OFF                                           ; IGNORE_CASCADE ;
-; WIDTH_BYTEENA                      ; 1                                             ; Untyped        ;
-; OPERATION_MODE                     ; ROM                                           ; Untyped        ;
-; WIDTH_A                            ; 8                                             ; Untyped        ;
-; WIDTHAD_A                          ; 8                                             ; Untyped        ;
-; NUMWORDS_A                         ; 256                                           ; Untyped        ;
-; OUTDATA_REG_A                      ; UNREGISTERED                                  ; Untyped        ;
-; ADDRESS_ACLR_A                     ; NONE                                          ; Untyped        ;
-; OUTDATA_ACLR_A                     ; NONE                                          ; Untyped        ;
-; WRCONTROL_ACLR_A                   ; NONE                                          ; Untyped        ;
-; INDATA_ACLR_A                      ; NONE                                          ; Untyped        ;
-; BYTEENA_ACLR_A                     ; NONE                                          ; Untyped        ;
-; WIDTH_B                            ; 1                                             ; Untyped        ;
-; WIDTHAD_B                          ; 1                                             ; Untyped        ;
-; NUMWORDS_B                         ; 1                                             ; Untyped        ;
-; INDATA_REG_B                       ; CLOCK1                                        ; Untyped        ;
-; WRCONTROL_WRADDRESS_REG_B          ; CLOCK1                                        ; Untyped        ;
-; RDCONTROL_REG_B                    ; CLOCK1                                        ; Untyped        ;
-; ADDRESS_REG_B                      ; CLOCK1                                        ; Untyped        ;
-; OUTDATA_REG_B                      ; UNREGISTERED                                  ; Untyped        ;
-; BYTEENA_REG_B                      ; CLOCK1                                        ; Untyped        ;
-; INDATA_ACLR_B                      ; NONE                                          ; Untyped        ;
-; WRCONTROL_ACLR_B                   ; NONE                                          ; Untyped        ;
-; ADDRESS_ACLR_B                     ; NONE                                          ; Untyped        ;
-; OUTDATA_ACLR_B                     ; NONE                                          ; Untyped        ;
-; RDCONTROL_ACLR_B                   ; NONE                                          ; Untyped        ;
-; BYTEENA_ACLR_B                     ; NONE                                          ; Untyped        ;
-; WIDTH_BYTEENA_A                    ; 1                                             ; Untyped        ;
-; WIDTH_BYTEENA_B                    ; 1                                             ; Untyped        ;
-; RAM_BLOCK_TYPE                     ; AUTO                                          ; Untyped        ;
-; BYTE_SIZE                          ; 8                                             ; Untyped        ;
-; READ_DURING_WRITE_MODE_MIXED_PORTS ; DONT_CARE                                     ; Untyped        ;
-; READ_DURING_WRITE_MODE_PORT_A      ; NEW_DATA_NO_NBE_READ                          ; Untyped        ;
-; READ_DURING_WRITE_MODE_PORT_B      ; NEW_DATA_NO_NBE_READ                          ; Untyped        ;
-; INIT_FILE                          ; microcontrolador-risc-vhdl.top_level0.rtl.mif ; Untyped        ;
-; INIT_FILE_LAYOUT                   ; PORT_A                                        ; Untyped        ;
-; MAXIMUM_DEPTH                      ; 0                                             ; Untyped        ;
-; CLOCK_ENABLE_INPUT_A               ; NORMAL                                        ; Untyped        ;
-; CLOCK_ENABLE_INPUT_B               ; NORMAL                                        ; Untyped        ;
-; CLOCK_ENABLE_OUTPUT_A              ; NORMAL                                        ; Untyped        ;
-; CLOCK_ENABLE_OUTPUT_B              ; NORMAL                                        ; Untyped        ;
-; CLOCK_ENABLE_CORE_A                ; USE_INPUT_CLKEN                               ; Untyped        ;
-; CLOCK_ENABLE_CORE_B                ; USE_INPUT_CLKEN                               ; Untyped        ;
-; ENABLE_ECC                         ; FALSE                                         ; Untyped        ;
-; ECC_PIPELINE_STAGE_ENABLED         ; FALSE                                         ; Untyped        ;
-; WIDTH_ECCSTATUS                    ; 3                                             ; Untyped        ;
-; DEVICE_FAMILY                      ; Cyclone III                                   ; Untyped        ;
-; CBXI_PARAMETER                     ; altsyncram_il11                               ; Untyped        ;
-+------------------------------------+-----------------------------------------------+----------------+
++------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: top_level:micro|rom_programa:u_rom|altsyncram:Mux15_rtl_0 ;
++------------------------------------+----------------------------------------------------+------------------+
+; Parameter Name                     ; Value                                              ; Type             ;
++------------------------------------+----------------------------------------------------+------------------+
+; BYTE_SIZE_BLOCK                    ; 8                                                  ; Untyped          ;
+; AUTO_CARRY_CHAINS                  ; ON                                                 ; AUTO_CARRY       ;
+; IGNORE_CARRY_BUFFERS               ; OFF                                                ; IGNORE_CARRY     ;
+; AUTO_CASCADE_CHAINS                ; ON                                                 ; AUTO_CASCADE     ;
+; IGNORE_CASCADE_BUFFERS             ; OFF                                                ; IGNORE_CASCADE   ;
+; WIDTH_BYTEENA                      ; 1                                                  ; Untyped          ;
+; OPERATION_MODE                     ; ROM                                                ; Untyped          ;
+; WIDTH_A                            ; 15                                                 ; Untyped          ;
+; WIDTHAD_A                          ; 8                                                  ; Untyped          ;
+; NUMWORDS_A                         ; 256                                                ; Untyped          ;
+; OUTDATA_REG_A                      ; UNREGISTERED                                       ; Untyped          ;
+; ADDRESS_ACLR_A                     ; NONE                                               ; Untyped          ;
+; OUTDATA_ACLR_A                     ; NONE                                               ; Untyped          ;
+; WRCONTROL_ACLR_A                   ; NONE                                               ; Untyped          ;
+; INDATA_ACLR_A                      ; NONE                                               ; Untyped          ;
+; BYTEENA_ACLR_A                     ; NONE                                               ; Untyped          ;
+; WIDTH_B                            ; 1                                                  ; Untyped          ;
+; WIDTHAD_B                          ; 1                                                  ; Untyped          ;
+; NUMWORDS_B                         ; 1                                                  ; Untyped          ;
+; INDATA_REG_B                       ; CLOCK1                                             ; Untyped          ;
+; WRCONTROL_WRADDRESS_REG_B          ; CLOCK1                                             ; Untyped          ;
+; RDCONTROL_REG_B                    ; CLOCK1                                             ; Untyped          ;
+; ADDRESS_REG_B                      ; CLOCK1                                             ; Untyped          ;
+; OUTDATA_REG_B                      ; UNREGISTERED                                       ; Untyped          ;
+; BYTEENA_REG_B                      ; CLOCK1                                             ; Untyped          ;
+; INDATA_ACLR_B                      ; NONE                                               ; Untyped          ;
+; WRCONTROL_ACLR_B                   ; NONE                                               ; Untyped          ;
+; ADDRESS_ACLR_B                     ; NONE                                               ; Untyped          ;
+; OUTDATA_ACLR_B                     ; NONE                                               ; Untyped          ;
+; RDCONTROL_ACLR_B                   ; NONE                                               ; Untyped          ;
+; BYTEENA_ACLR_B                     ; NONE                                               ; Untyped          ;
+; WIDTH_BYTEENA_A                    ; 1                                                  ; Untyped          ;
+; WIDTH_BYTEENA_B                    ; 1                                                  ; Untyped          ;
+; RAM_BLOCK_TYPE                     ; AUTO                                               ; Untyped          ;
+; BYTE_SIZE                          ; 8                                                  ; Untyped          ;
+; READ_DURING_WRITE_MODE_MIXED_PORTS ; DONT_CARE                                          ; Untyped          ;
+; READ_DURING_WRITE_MODE_PORT_A      ; NEW_DATA_NO_NBE_READ                               ; Untyped          ;
+; READ_DURING_WRITE_MODE_PORT_B      ; NEW_DATA_NO_NBE_READ                               ; Untyped          ;
+; INIT_FILE                          ; microcontrolador-risc-vhdl.top_level_fpga0.rtl.mif ; Untyped          ;
+; INIT_FILE_LAYOUT                   ; PORT_A                                             ; Untyped          ;
+; MAXIMUM_DEPTH                      ; 0                                                  ; Untyped          ;
+; CLOCK_ENABLE_INPUT_A               ; NORMAL                                             ; Untyped          ;
+; CLOCK_ENABLE_INPUT_B               ; NORMAL                                             ; Untyped          ;
+; CLOCK_ENABLE_OUTPUT_A              ; NORMAL                                             ; Untyped          ;
+; CLOCK_ENABLE_OUTPUT_B              ; NORMAL                                             ; Untyped          ;
+; CLOCK_ENABLE_CORE_A                ; USE_INPUT_CLKEN                                    ; Untyped          ;
+; CLOCK_ENABLE_CORE_B                ; USE_INPUT_CLKEN                                    ; Untyped          ;
+; ENABLE_ECC                         ; FALSE                                              ; Untyped          ;
+; ECC_PIPELINE_STAGE_ENABLED         ; FALSE                                              ; Untyped          ;
+; WIDTH_ECCSTATUS                    ; 3                                                  ; Untyped          ;
+; DEVICE_FAMILY                      ; Cyclone III                                        ; Untyped          ;
+; CBXI_PARAMETER                     ; altsyncram_t621                                    ; Untyped          ;
++------------------------------------+----------------------------------------------------+------------------+
 Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
 
 
-+---------------------------------------------------------------------------------------+
-; altsyncram Parameter Settings by Entity Instance                                      ;
-+-------------------------------------------+-------------------------------------------+
-; Name                                      ; Value                                     ;
-+-------------------------------------------+-------------------------------------------+
-; Number of entity instances                ; 2                                         ;
-; Entity Instance                           ; ram_datos:u_ram|altsyncram:memoria_rtl_0  ;
-;     -- OPERATION_MODE                     ; DUAL_PORT                                 ;
-;     -- WIDTH_A                            ; 8                                         ;
-;     -- NUMWORDS_A                         ; 240                                       ;
-;     -- OUTDATA_REG_A                      ; UNREGISTERED                              ;
-;     -- WIDTH_B                            ; 8                                         ;
-;     -- NUMWORDS_B                         ; 240                                       ;
-;     -- ADDRESS_REG_B                      ; CLOCK0                                    ;
-;     -- OUTDATA_REG_B                      ; UNREGISTERED                              ;
-;     -- RAM_BLOCK_TYPE                     ; AUTO                                      ;
-;     -- READ_DURING_WRITE_MODE_MIXED_PORTS ; OLD_DATA                                  ;
-; Entity Instance                           ; rom_programa:u_rom|altsyncram:Mux12_rtl_0 ;
-;     -- OPERATION_MODE                     ; ROM                                       ;
-;     -- WIDTH_A                            ; 8                                         ;
-;     -- NUMWORDS_A                         ; 256                                       ;
-;     -- OUTDATA_REG_A                      ; UNREGISTERED                              ;
-;     -- WIDTH_B                            ; 1                                         ;
-;     -- NUMWORDS_B                         ; 1                                         ;
-;     -- ADDRESS_REG_B                      ; CLOCK1                                    ;
-;     -- OUTDATA_REG_B                      ; UNREGISTERED                              ;
-;     -- RAM_BLOCK_TYPE                     ; AUTO                                      ;
-;     -- READ_DURING_WRITE_MODE_MIXED_PORTS ; DONT_CARE                                 ;
-+-------------------------------------------+-------------------------------------------+
++-------------------------------------------------------------------------------------------------------+
+; altsyncram Parameter Settings by Entity Instance                                                      ;
++-------------------------------------------+-----------------------------------------------------------+
+; Name                                      ; Value                                                     ;
++-------------------------------------------+-----------------------------------------------------------+
+; Number of entity instances                ; 2                                                         ;
+; Entity Instance                           ; top_level:micro|ram_datos:u_ram|altsyncram:memoria_rtl_0  ;
+;     -- OPERATION_MODE                     ; DUAL_PORT                                                 ;
+;     -- WIDTH_A                            ; 8                                                         ;
+;     -- NUMWORDS_A                         ; 240                                                       ;
+;     -- OUTDATA_REG_A                      ; UNREGISTERED                                              ;
+;     -- WIDTH_B                            ; 8                                                         ;
+;     -- NUMWORDS_B                         ; 240                                                       ;
+;     -- ADDRESS_REG_B                      ; CLOCK0                                                    ;
+;     -- OUTDATA_REG_B                      ; UNREGISTERED                                              ;
+;     -- RAM_BLOCK_TYPE                     ; AUTO                                                      ;
+;     -- READ_DURING_WRITE_MODE_MIXED_PORTS ; OLD_DATA                                                  ;
+; Entity Instance                           ; top_level:micro|rom_programa:u_rom|altsyncram:Mux15_rtl_0 ;
+;     -- OPERATION_MODE                     ; ROM                                                       ;
+;     -- WIDTH_A                            ; 15                                                        ;
+;     -- NUMWORDS_A                         ; 256                                                       ;
+;     -- OUTDATA_REG_A                      ; UNREGISTERED                                              ;
+;     -- WIDTH_B                            ; 1                                                         ;
+;     -- NUMWORDS_B                         ; 1                                                         ;
+;     -- ADDRESS_REG_B                      ; CLOCK1                                                    ;
+;     -- OUTDATA_REG_B                      ; UNREGISTERED                                              ;
+;     -- RAM_BLOCK_TYPE                     ; AUTO                                                      ;
+;     -- READ_DURING_WRITE_MODE_MIXED_PORTS ; DONT_CARE                                                 ;
++-------------------------------------------+-----------------------------------------------------------+
 
 
 +-------------------------------+
@@ -556,12 +553,15 @@ Note: In order to hide this table in the UI and the text report file, please set
 Info: *******************************************************************
 Info: Running Quartus II 64-Bit Analysis & Synthesis
     Info: Version 13.1.0 Build 162 10/23/2013 SJ Web Edition
-    Info: Processing started: Mon Dec 07 17:10:22 2026
+    Info: Processing started: Tue Dec 08 20:38:09 2026
 Info: Command: quartus_map --read_settings_files=on --write_settings_files=off microcontrolador-risc-vhdl -c microcontrolador-risc-vhdl
 Info (20030): Parallel compilation is enabled and will use 12 of the 12 processors detected
 Info (12021): Found 2 design units, including 1 entities, in source file top_level.vhd
     Info (12022): Found design unit 1: top_level-estructural
     Info (12023): Found entity 1: top_level
+Info (12021): Found 2 design units, including 1 entities, in source file top_level_fpga.vhd
+    Info (12022): Found design unit 1: top_level_fpga-estructural
+    Info (12023): Found entity 1: top_level_fpga
 Info (12021): Found 2 design units, including 1 entities, in source file src/perifericos/interfaz_io.vhd
     Info (12022): Found design unit 1: interfaz_io-rtl
     Info (12023): Found entity 1: interfaz_io
@@ -592,20 +592,21 @@ Info (12021): Found 2 design units, including 1 entities, in source file sim/tb_
 Info (12021): Found 2 design units, including 1 entities, in source file sim/tb_pc.vhd
     Info (12022): Found design unit 1: tb_pc-simulacion
     Info (12023): Found entity 1: tb_pc
-Info (12127): Elaborating entity "top_level" for the top level hierarchy
-Info (12128): Elaborating entity "pc" for hierarchy "pc:u_pc"
-Info (12128): Elaborating entity "rom_programa" for hierarchy "rom_programa:u_rom"
-Info (12128): Elaborating entity "ir" for hierarchy "ir:u_ir"
-Info (12128): Elaborating entity "banco_registros" for hierarchy "banco_registros:u_banco"
-Info (12128): Elaborating entity "alu" for hierarchy "alu:u_alu"
-Info (12128): Elaborating entity "ram_datos" for hierarchy "ram_datos:u_ram"
-Info (12128): Elaborating entity "interfaz_io" for hierarchy "interfaz_io:u_interfaz"
-Info (12128): Elaborating entity "unidad_control" for hierarchy "unidad_control:u_control"
-Warning (276020): Inferred RAM node "ram_datos:u_ram|memoria_rtl_0" from synchronous design logic.  Pass-through logic has been added to match the read-during-write behavior of the original design.
+Info (12127): Elaborating entity "top_level_fpga" for the top level hierarchy
+Info (12129): Elaborating entity "top_level" using architecture "A:estructural" for hierarchy "top_level:micro"
+Info (12128): Elaborating entity "pc" for hierarchy "top_level:micro|pc:u_pc"
+Info (12128): Elaborating entity "rom_programa" for hierarchy "top_level:micro|rom_programa:u_rom"
+Info (12128): Elaborating entity "ir" for hierarchy "top_level:micro|ir:u_ir"
+Info (12128): Elaborating entity "banco_registros" for hierarchy "top_level:micro|banco_registros:u_banco"
+Info (12128): Elaborating entity "alu" for hierarchy "top_level:micro|alu:u_alu"
+Info (12128): Elaborating entity "ram_datos" for hierarchy "top_level:micro|ram_datos:u_ram"
+Info (12128): Elaborating entity "interfaz_io" for hierarchy "top_level:micro|interfaz_io:u_interfaz"
+Info (12128): Elaborating entity "unidad_control" for hierarchy "top_level:micro|unidad_control:u_control"
+Warning (276020): Inferred RAM node "top_level:micro|ram_datos:u_ram|memoria_rtl_0" from synchronous design logic.  Pass-through logic has been added to match the read-during-write behavior of the original design.
 Info (276014): Found 1 instances of uninferred RAM logic
-    Info (276004): RAM logic "banco_registros:u_banco|registros" is uninferred due to inappropriate RAM size
+    Info (276004): RAM logic "top_level:micro|banco_registros:u_banco|registros" is uninferred due to inappropriate RAM size
 Info (19000): Inferred 2 megafunctions from design logic
-    Info (276029): Inferred altsyncram megafunction from the following design logic: "ram_datos:u_ram|memoria_rtl_0" 
+    Info (276029): Inferred altsyncram megafunction from the following design logic: "top_level:micro|ram_datos:u_ram|memoria_rtl_0" 
         Info (286033): Parameter OPERATION_MODE set to DUAL_PORT
         Info (286033): Parameter WIDTH_A set to 8
         Info (286033): Parameter WIDTHAD_A set to 8
@@ -621,16 +622,16 @@ Info (19000): Inferred 2 megafunctions from design logic
         Info (286033): Parameter INDATA_ACLR_A set to NONE
         Info (286033): Parameter WRCONTROL_ACLR_A set to NONE
         Info (286033): Parameter READ_DURING_WRITE_MODE_MIXED_PORTS set to OLD_DATA
-    Info (276031): Inferred altsyncram megafunction from the following design logic: "rom_programa:u_rom|Mux12_rtl_0"
+    Info (276031): Inferred altsyncram megafunction from the following design logic: "top_level:micro|rom_programa:u_rom|Mux15_rtl_0"
         Info (286033): Parameter OPERATION_MODE set to ROM
-        Info (286033): Parameter WIDTH_A set to 8
+        Info (286033): Parameter WIDTH_A set to 15
         Info (286033): Parameter WIDTHAD_A set to 8
         Info (286033): Parameter NUMWORDS_A set to 256
         Info (286033): Parameter OUTDATA_REG_A set to UNREGISTERED
         Info (286033): Parameter RAM_BLOCK_TYPE set to AUTO
-        Info (286033): Parameter INIT_FILE set to microcontrolador-risc-vhdl.top_level0.rtl.mif
-Info (12130): Elaborated megafunction instantiation "ram_datos:u_ram|altsyncram:memoria_rtl_0"
-Info (12133): Instantiated megafunction "ram_datos:u_ram|altsyncram:memoria_rtl_0" with the following parameter:
+        Info (286033): Parameter INIT_FILE set to microcontrolador-risc-vhdl.top_level_fpga0.rtl.mif
+Info (12130): Elaborated megafunction instantiation "top_level:micro|ram_datos:u_ram|altsyncram:memoria_rtl_0"
+Info (12133): Instantiated megafunction "top_level:micro|ram_datos:u_ram|altsyncram:memoria_rtl_0" with the following parameter:
     Info (12134): Parameter "OPERATION_MODE" = "DUAL_PORT"
     Info (12134): Parameter "WIDTH_A" = "8"
     Info (12134): Parameter "WIDTHAD_A" = "8"
@@ -648,28 +649,28 @@ Info (12133): Instantiated megafunction "ram_datos:u_ram|altsyncram:memoria_rtl_
     Info (12134): Parameter "READ_DURING_WRITE_MODE_MIXED_PORTS" = "OLD_DATA"
 Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_jrg1.tdf
     Info (12023): Found entity 1: altsyncram_jrg1
-Info (12130): Elaborated megafunction instantiation "rom_programa:u_rom|altsyncram:Mux12_rtl_0"
-Info (12133): Instantiated megafunction "rom_programa:u_rom|altsyncram:Mux12_rtl_0" with the following parameter:
+Info (12130): Elaborated megafunction instantiation "top_level:micro|rom_programa:u_rom|altsyncram:Mux15_rtl_0"
+Info (12133): Instantiated megafunction "top_level:micro|rom_programa:u_rom|altsyncram:Mux15_rtl_0" with the following parameter:
     Info (12134): Parameter "OPERATION_MODE" = "ROM"
-    Info (12134): Parameter "WIDTH_A" = "8"
+    Info (12134): Parameter "WIDTH_A" = "15"
     Info (12134): Parameter "WIDTHAD_A" = "8"
     Info (12134): Parameter "NUMWORDS_A" = "256"
     Info (12134): Parameter "OUTDATA_REG_A" = "UNREGISTERED"
     Info (12134): Parameter "RAM_BLOCK_TYPE" = "AUTO"
-    Info (12134): Parameter "INIT_FILE" = "microcontrolador-risc-vhdl.top_level0.rtl.mif"
-Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_il11.tdf
-    Info (12023): Found entity 1: altsyncram_il11
+    Info (12134): Parameter "INIT_FILE" = "microcontrolador-risc-vhdl.top_level_fpga0.rtl.mif"
+Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_t621.tdf
+    Info (12023): Found entity 1: altsyncram_t621
 Info (286030): Timing-Driven Synthesis is running
 Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
     Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
-Info (21057): Implemented 288 device resources after synthesis - the final resource count might be different
-    Info (21058): Implemented 5 input pins
+Info (21057): Implemented 304 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 4 input pins
     Info (21059): Implemented 2 output pins
-    Info (21061): Implemented 265 logic cells
-    Info (21064): Implemented 16 RAM segments
+    Info (21061): Implemented 275 logic cells
+    Info (21064): Implemented 23 RAM segments
 Info: Quartus II 64-Bit Analysis & Synthesis was successful. 0 errors, 1 warning
-    Info: Peak virtual memory: 4726 megabytes
-    Info: Processing ended: Mon Dec 07 17:10:26 2026
+    Info: Peak virtual memory: 4718 megabytes
+    Info: Processing ended: Tue Dec 08 20:38:13 2026
     Info: Elapsed time: 00:00:04
     Info: Total CPU time (on all processors): 00:00:02
 
