@@ -1,70 +1,156 @@
 library ieee;
 use ieee.std_logic_1164.all;
-use ieee.numeric_std.all;  -- Permite sumar y restar valores de tipo unsigned.
+
+-- Esta libreria nos permite hacer operaciones aritmeticas
+-- con los datos del banco de registros.
+use ieee.numeric_std.all;
 
 entity alu is
     port (
-        -- Operandos procedentes de los dos puertos de lectura del banco.
-        dato_a      : in  std_logic_vector(7 downto 0);  -- Contenido de Rd.
-        dato_b      : in  std_logic_vector(7 downto 0);  -- Contenido de Rs.
+        -- Por estas dos entradas llegan los datos con los que
+        -- vamos a realizar las distintas operaciones.
+        -- Cada dato tiene un ancho de 8 bits.
 
-        -- Usamos los mismos códigos de 4 bits que definimos en la ISA.
+        dato_a      : in  std_logic_vector(7 downto 0);  -- Dato de Rd.
+        dato_b      : in  std_logic_vector(7 downto 0);  -- Dato de Rs.
+
+        -- Dependiendo del codigo de operacion que llegue desde el IR,
+        -- se selecciona una de las operaciones de la ALU.
         operacion   : in  std_logic_vector(3 downto 0);
 
-        -- El resultado irá al MUX de escritura del banco.
+        -- Por esta salida enviamos el resultado al multiplexor,
+        -- para poder guardarlo despues en el banco de registros.
         resultado   : out std_logic_vector(7 downto 0);
 
-        -- Indica si los ocho bits del resultado actual valen cero.
+        -- Esta salida nos permite saber si el resultado fue cero.
+        -- Mas adelante se utiliza para actualizar la bandera Z.
         cero        : out std_logic
     );
 end entity alu;
 
 architecture rtl of alu is
 
-    -- Usamos la misma señal interna para entregar el resultado al banco
-    -- y para comprobar si ese resultado vale cero.
+    -- Declaramos una señal interna para manejar el resultado
+    -- de cualquiera de las operaciones.
+    -- Tambien nos sirve para hacer la comparacion con cero
+    -- sin tener que leer directamente el puerto de salida.
+
     signal resultado_alu : std_logic_vector(7 downto 0);
 
 begin
 
-    -- 1. Este proceso vuelve a evaluar la operación cuando cambia
-    -- cualquiera de sus entradas. No espera un flanco de reloj.
+    -- La ALU funciona de manera combinacional.
+    -- No necesitamos un reloj para realizar estas operaciones,
+    -- ya que el resultado depende de las entradas que tengamos.
+
+    -- Cuando cambia alguno de los datos o el codigo de operacion,
+    -- se vuelve a evaluar el proceso.
+
     process (dato_a, dato_b, operacion)
     begin
+
+        -- Con el case seleccionamos la operacion correspondiente
+        -- segun los cuatro bits del opcode.
+
         case operacion is
 
-            when "0100" =>  -- ADD: Rd + Rs.
-                -- unsigned interpreta los 8 bits como un número de 0 a 255.
-                -- Convertimos la suma de vuelta al tipo del bus de salida.
+            when "0100" =>  -- Suma (ADD).
+
+                -- Sumamos los valores de Rd y Rs.
+                -- Se utiliza unsigned para poder hacer la suma
+                -- entre los dos vectores como valores numericos.
+
+                -- Despues convertimos nuevamente el resultado
+                -- a std_logic_vector para mantener el tipo de dato.
+
                 resultado_alu <= std_logic_vector(unsigned(dato_a) + unsigned(dato_b));
 
-            when "0101" =>  -- SUB: Rd - Rs. El orden de los operandos importa.
+            when "0101" =>  -- Resta (SUB).
+
+                -- Restamos el contenido de Rs al contenido de Rd.
+                -- En este caso si importa el orden de los datos.
+
+                -- Esta operacion tambien la usamos para disminuir
+                -- los contadores del modo automatico.
+
                 resultado_alu <= std_logic_vector(unsigned(dato_a) - unsigned(dato_b));
 
-            when "0110" =>  -- AND: un bit vale 1 si ambos bits valen 1.
+            when "0110" =>  -- AND.
+
+                -- Se comparan los bits de ambos datos.
+                -- El resultado de cada bit sera uno solamente
+                -- cuando los dos bits correspondientes sean uno.
+
+                -- En nuestro programa la usamos para comprobar
+                -- el valor del interruptor que selecciona el modo.
+
                 resultado_alu <= dato_a and dato_b;
 
-            when "0111" =>  -- OR: un bit vale 1 si al menos uno vale 1.
+            when "0111" =>  -- OR.
+
+                -- En esta operacion basta con que uno de los
+                -- dos bits sea uno para obtener un uno.
+
+                -- La dejamos disponible dentro del conjunto
+                -- de instrucciones de nuestro procesador.
+
                 resultado_alu <= dato_a or dato_b;
 
-            when "1000" =>  -- XOR: un bit vale 1 si los dos bits son distintos.
+            when "1000" =>  -- XOR.
+
+                -- El resultado de cada bit es uno cuando
+                -- los bits que estamos comparando son diferentes.
+
+                -- En el modo automatico usamos XOR con el valor 1
+                -- para cambiar el estado de los actuadores.
+                -- Asi podemos pasar de encendido a apagado
+                -- y de apagado a encendido.
+
                 resultado_alu <= dato_a xor dato_b;
 
-            when "1001" =>  -- NOT Rd: invierte cada bit de Rd. Solo usa dato_a.
+            when "1001" =>  -- NOT.
+
+                -- Para esta operacion solo necesitamos el dato de Rd.
+                -- Cambiamos todos sus unos por ceros
+                -- y todos sus ceros por unos.
+
+                -- El dato de Rs no interviene en esta operacion.
+
                 resultado_alu <= not dato_a;
 
             when others =>
-                -- Para los demás opcodes damos una salida definida.
-                -- La unidad de control decidirá cuándo utilizarla.
+
+                -- Si llega un opcode que no corresponde a una
+                -- operacion de la ALU, dejamos el resultado en cero.
+
+                -- De esta forma siempre tenemos un valor definido
+                -- a la salida del proceso.
+
+                -- La unidad de control determina si el resultado
+                -- debe guardarse o no en el banco de registros.
+
                 resultado_alu <= (others => '0');
 
         end case;
     end process;
 
-    -- 2. Entregamos los ocho bits calculados al resto del circuito.
+    -- Una vez obtenemos el resultado de la operacion,
+    -- lo enviamos a la salida de la ALU.
+
+    -- Este dato llega al multiplexor y puede seleccionarse
+    -- para escribirlo en el registro correspondiente.
+
     resultado <= resultado_alu;
 
-    -- 3. Comparamos el resultado completo con 00000000.
+    -- Comprobamos si los ocho bits del resultado son cero.
+    -- Si es asi, la señal cero toma el valor de uno.
+    -- En cualquier otro caso toma el valor de cero.
+
+    -- Esta señal se guarda en la bandera Z cuando la unidad
+    -- de control autoriza su escritura.
+    -- La instruccion JZ utiliza despues esa bandera
+    -- para determinar si debe realizar un salto.
+
     cero <= '1' when resultado_alu = x"00" else '0';
 
 end architecture rtl;
